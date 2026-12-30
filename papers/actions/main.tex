@@ -561,8 +561,17 @@ First we show that $\Delta^ix\ne0$ for all $i\ge0$. Otherwise $x_n$ is a polynom
 By Lemma \ref{gen}, $[X_i,X_j]=(\Delta^ib_j)X_{q+i+j}$ for all $i,j\ge0$, and $[S,X_i]=X_{i+1}$. The operators $S,X_0,X_1,\dots$ are nonzero and have the distinct degrees $1,q,q+1,\dots$. So they are linearly independent, and their span is a Lie algebra under the commutator, with structure constants $\Delta^ib_j$. By \cite[Theorem 1.2]{P} there is $c\in K_0$ with $b_k=0$, $b_k=c$ or $b_k=ck/\rf{(k+q-1)}q$ for all $k\ge1$. The equations \eqref{R} are homogeneous of degree two in $(b,x)$. Choose $\mu=1$ for the zero row, $\mu=1/c$ for a nonzero constant positive part and $\mu=D/c$ for the nonzero Witt row. The rescaled pair satisfies \eqref{R}, so Theorem~\ref{main} applies, including Lemma~\ref{block} when $\mu b=0$.
 \end{proof}
 
-\section*{Acknowledgements and use of AI}
-The theorem and a first proof were found by OpenAI Codex. The text and several simplifications, in particular the direct treatment of the start of the sequence in Section 3 and the use of ultrapowers, are due to Claude (Anthropic). Both worked under the author's direction. OpenAI Codex then revised the text and added the finite-support classification in Lemma~\ref{block}, and Claude checked the revision. Both systems were also used to search the literature. Claude also wrote the Lean formalization. The informal proof has been reviewed only by AI systems and tested by computations on examples.
+\section*{Availability and use of AI}
+\emph{Availability.} The Lean files are in the folder \path{lean} of the author's own public repository
+\begin{center}
+\url{https://github.com/paglijoh-code/gap-algebras-three-forms}.
+\end{center}
+
+\emph{Use of AI.} The results were discovered with AI research tools directed by the author. The text of this paper was written mainly by AI tools. AI systems also searched the literature and checked the proofs, and the changes they asked for were made.
+
+\emph{Reading.} The author has read the abstract and the introduction, and relies on the Lean proof described in the introduction and on checks by AI systems for the rest. No person has checked the proofs line by line. There has been no peer review by a journal.
+
+\emph{Formal proof.} Theorem~\ref{main}, Corollary~\ref{alllaws} and Lemma~\ref{block} have a complete proof in Lean~4, also written with AI tools. It uses only Lean's three standard axioms. For the Witt algebra the formal argument differs from the one in the text.
 
 \begin{thebibliography}{9}
 \bibitem{KS} I.~Kaplansky and L.~J.~Santharoubane, \emph{Harish-Chandra modules over the Virasoro algebra}, in: Infinite-dimensional groups with applications, MSRI Publ. \textbf{4}, Springer, 1985, 217--231.

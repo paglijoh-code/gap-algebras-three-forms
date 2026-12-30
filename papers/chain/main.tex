@@ -473,8 +473,17 @@ Division by $x_0$ and reduction at $\mathcal O_0$ give $f_{n+q}=f_n$. So $f_n(x_
 
 Let $a$ be the least integer with $\Delta^ax_n=0$ for all $n\ge0$. As $\Delta x_0=w\ne0$, $a\ge2$. Then $\Delta^{a-1}x$ is a nonzero constant $\theta$ on $\NN$, and \eqref{R} with $k=a-1\geq1$ reads $\theta(x_n-x_{n+q+a-1})=0$. But this difference has a pole at $\mathcal O_0$. This contradiction proves Theorems~\ref{row} and~\ref{main}. \qed
 
-\section*{Acknowledgements and use of AI}
-OpenAI Codex found a first proof with a different treatment of finite alphabets and a different final argument. Claude (Anthropic) developed the present proof and Lean formalization and wrote the first text. OpenAI Codex then revised the exposition, including the estimate for successive differences, and Claude checked the revision. Both systems worked under the author's direction and were also used to search the literature. The informal text has been reviewed only by AI systems.
+\section*{Availability and use of AI}
+\emph{Availability.} The Lean files are in the folder \path{lean} of the author's own public repository
+\begin{center}
+\url{https://github.com/paglijoh-code/gap-algebras-three-forms}.
+\end{center}
+
+\emph{Use of AI.} The results were discovered with AI research tools directed by the author. The text of this paper was written mainly by AI tools. AI systems also searched the literature and checked the proofs, and the changes they asked for were made.
+
+\emph{Reading.} The author has read the abstract and the introduction, and relies on the Lean proof described in the introduction and on checks by AI systems for the rest. No person has checked the proofs line by line. There has been no peer review by a journal.
+
+\emph{Formal proof.} Theorems~\ref{main} and~\ref{row} have a complete proof in Lean~4, also written with AI tools. It uses only Lean's three standard axioms.
 
 \begin{thebibliography}{9}
 \bibitem{BKT} T.~Barron, D.~Kerner and M.~Tvalavadze, \emph{On varieties of Lie algebras of maximal class}, Canad. J. Math. \textbf{67} (2015), 55--89. \href{https://doi.org/10.4153/CJM-2014-008-x}{doi:10.4153/CJM-2014-008-x}.

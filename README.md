@@ -12,7 +12,7 @@ The TeX source is next to each PDF.
 
 ## How the work was done
 
-The results were found and written with OpenAI Codex and Claude (Anthropic) under the author's direction. Each paper says which system did what. The papers have been reviewed only by AI systems, not by an outside mathematician. Corrections are welcome as issues.
+The results were found and written with OpenAI Codex and Claude (Anthropic) under the author's direction. The papers have been reviewed only by AI systems, not by an outside mathematician. Corrections are welcome as issues.
 
 ## Licence
 
