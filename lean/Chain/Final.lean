@@ -453,24 +453,13 @@ lemma mem_range_of_algebraic [IsAlgClosed K] {t : F} (h : ¬ Transcendental K t)
 
 end Degree
 
-/-- S5. -/
-theorem no_flat {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] {q : ℕ} {F : Type*} [Field F]
+/-- S5 on a ray. -/
+theorem no_flat_ray {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] {q : ℕ} {F : Type*} [Field F]
     [Algebra K F] (hq : 2 ≤ q) (b : ℕ → K)
-    (x : ℤ → F) (hx : Rel q (fun k => algebraMap K F (b k)) x)
-    (hw : Transcendental K (x 0 - x 1))
-    (hflat : ∀ A : ValuationSubring F, (∀ c : K, algebraMap K F c ∈ A) → (∃ n, x n ∉ A) →
-      Flat A x) : False := by
-  obtain ⟨u, hu⟩ : ∃ u : ℕ → F, ∀ n : ℕ, u n = x n := ⟨_, fun _ => rfl⟩
-  have hr : Rel q (fun k => algebraMap K F (b k)) u := by
-    have := hx.ray 0
-    simp only [zero_add] at this
-    rwa [show u = fun i : ℕ => x i from funext hu]
-  have hfl : ∀ A : ValuationSubring F, (∀ c : K, algebraMap K F c ∈ A) → (∃ n, u n ∉ A) →
-      FlatN A u := fun A hA ⟨n, hn⟩ => by
-    obtain ⟨h1, h2⟩ := hflat A hA ⟨n, by rwa [← hu]⟩
-    exact ⟨by rw [hu]; exact h1, fun n => by rw [hu, hu]; exact h2 n⟩
-  have hw' : Transcendental K (dl 1 u 0) := by rw [dl_one, hu, hu]; simpa using hw
-  clear hflat hx hw hu x
+    (u : ℕ → F) (hr : Rel q (fun k => algebraMap K F (b k)) u)
+    (hw' : Transcendental K (dl 1 u 0))
+    (hfl : ∀ A : ValuationSubring F, (∀ c : K, algebraMap K F c ∈ A) → (∃ n, u n ∉ A) →
+      FlatN A u) : False := by
   have dmem : ∀ (A : ValuationSubring F) (j a : ℕ), (∀ n, dl a u n ∈ A) → ∀ n, dl (j + a) u n ∈ A :=
     fun A j a h n => by rw [dl_add]; exact dl_mem h j n
   have pole0 : ∀ (A : ValuationSubring F) (a n : ℕ), dl a u n ∉ A → ∃ n, u n ∉ A := by
@@ -645,5 +634,18 @@ theorem no_flat {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] {q : ℕ} {F 
   rw [con (0 + q), sub_self, mul_zero, z, mul_zero, sub_zero] at r
   refine ((mul_eq_zero.mp r.symm).resolve_right fun h => ?_).symm
   exact diff_not_mem hbA hr f0 (by omega) f1 (m := q + a) (by omega) 0 (h ▸ zero_mem A0)
+
+/-- S5. -/
+theorem no_flat {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] {q : ℕ} {F : Type*} [Field F]
+    [Algebra K F] (hq : 2 ≤ q) (b : ℕ → K)
+    (x : ℤ → F) (hx : Rel q (fun k => algebraMap K F (b k)) x)
+    (hw : Transcendental K (x 0 - x 1))
+    (hflat : ∀ A : ValuationSubring F, (∀ c : K, algebraMap K F c ∈ A) → (∃ n, x n ∉ A) →
+      Flat A x) : False := by
+  have hr := hx.ray 0
+  simp only [zero_add] at hr
+  refine no_flat_ray hq b _ hr (by rw [dl_one]; simpa using hw) fun A hA ⟨n, hn⟩ => ?_
+  obtain ⟨h1, h2⟩ := hflat A hA ⟨n, hn⟩
+  exact ⟨by simpa using h1, fun n => by simpa using h2 n⟩
 
 end Chain
