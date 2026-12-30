@@ -1,0 +1,489 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.13in,headheight=14pt]{geometry}
+\usepackage{lmodern,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{154B62}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdfauthor={Johnny Paglino},pdftitle={Graded Lie algebras of maximal class with a gap},pdfsubject={Graded Lie algebras, 17B70}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\NN}{\mathbb N}\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}\newcommand{\CC}{\mathbb C}
+\newcommand{\rf}[2]{#1^{\overline{#2}}}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\rk}{\kappa}
+\title[Graded Lie algebras of maximal class with a gap]{Graded Lie algebras of maximal class with a gap}
+\author{Johnny Paglino}
+\urladdr{https://github.com/paglijoh-code}
+\date{30 December 2026}
+\subjclass[2020]{17B70, 17B65, 17B68}
+\keywords{graded Lie algebra, maximal class, filiform, Witt algebra, narrow Lie algebra, Lean}
+\newcommand{\kk}{\Bbbk}
+\begin{document}
+\begin{abstract}
+Let $q\ge2$. Over any field of characteristic zero, consider graded Lie algebras with one basis vector in each degree $1,q,q+1,\ldots$, no other degrees, and $[e_1,e_i]=e_{i+1}$ for $i\ge q$. We prove that there are exactly three graded isomorphism classes for every $q$, resolving the conjecture of Millionshchikov in this formulation. The tail is abelian, its first element acts by a shift on an abelian ideal, or the algebra is a graded subalgebra of the Witt algebra. The proof encodes Jacobi in a single row of structure constants. A row outside this list would admit a translate over a larger field whose successive differences have strictly decreasing pole sizes. A finite extension degree bounds the length of this descent. A Lean~4 formalization accompanies the proof.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How much of a Lie bracket is forced by a single shift? For instance, if the occupied degrees are $1,4,5,6,\ldots$, fixing the brackets with $e_1$ still seems to leave one choice for each bracket $[e_4,e_j]$. We show that, after scaling, the entire row is determined by which of two brackets vanish.
+
+Let $K_0$ be a field of characteristic zero and let $q\ge2$ be an integer. A \emph{gap algebra} of gap $q$ is a graded Lie algebra
+\[
+ L=K_0e_1\oplus\bigoplus_{i\ge q}K_0e_i,\qquad \deg e_i=i,\qquad [e_1,e_i]=e_{i+1}\quad(i\ge q).
+\]
+The generators are $e_1$ and $e_q$. For the lower central series $\gamma_1=L$, $\gamma_{r+1}=[L,\gamma_r]$, we have
+$\gamma_r=\bigoplus_{i\ge q+r-1}K_0e_i$ for $r\ge2$.
+Thus the abelianization has dimension two and all subsequent factors have dimension one. Here are the three examples, with skew symmetry understood.
+\begin{itemize}
+\item \emph{Commuting tail.} $[e_i,e_j]=0$ for $i,j\ge q$.
+\item \emph{Shift.} $[e_q,e_{q+j}]=e_{2q+j}$ for $j\ge1$, and $[e_i,e_j]=0$ for $i,j>q$.
+\item \emph{Witt.} The span of $L_1,L_q,L_{q+1},\dots$ in the Lie algebra with $[L_i,L_j]=(j-i)L_{i+j}$, rescaled by $e_1=L_1$ and $e_i=\frac{(i-2)!}{(q-2)!}L_i$ for $i\ge q$.
+\end{itemize}
+
+\begin{theorem}\label{main}
+Every gap algebra of gap $q\ge2$ over a field of characteristic zero is isomorphic, as a graded Lie algebra, to exactly one of these three.
+\end{theorem}
+
+\subsection*{Scope and earlier work}
+Millionshchikov \cite[\S3, p.~16 of the preprint]{Mi} asks for this classification in the displayed grading. Barron, Kerner and Tvalavadze \cite[p.~66]{BKT} state a conjecture in terms of generators. We use the unit shift throughout. The case $q=2$ goes back to Fialowski \cite{Fi} and to work on narrow Lie algebras by Shalev and Zelmanov \cite{SZ}. For $q=3$ see \cite[Theorem~3.27]{BKT}. The same paper gives a vanishing criterion for $q>2$ in Theorem~3.9 and reports computations of Vaughan-Lee at gaps $3$ and $4$.
+
+Two earlier results identify important special cases. In the solvable case L\"ofwall's theorem \cite[Theorem~2.2]{Lo} implies that $[L,L]$ is abelian. Hence $[e_{q+1},e_{q+j}]=0$ for $j\ge1$, forcing the row below to be constant from index $1$ on. Over an algebraically closed field of characteristic zero, Tvalavadze \cite[(4), Theorem~3.10]{Tv} obtains the Witt alternatives under a polynomial multiplication hypothesis in a suitable basis. We impose neither a solvability condition nor a polynomial hypothesis.
+
+\subsection*{The row formulation}
+The theorem is a statement about one sequence. Write
+\[
+ [e_{q+i},e_{q+j}]=A(i,j)\,e_{2q+i+j},\qquad b_j=A(0,j),\qquad \Delta f_n=f_n-f_{n+1}.
+\]
+The Jacobi identity with $e_1$ says $A(i,j)=A(i+1,j)+A(i,j+1)$, so $A(i,j)=\Delta^ib_j$. This finite-difference description also occurs in the deformation picture of Fialowski and Wagemann \cite[Proposition~9 and the discussion after Corollary~1]{FW}. After relabelling $f_{2+i}=e_{q+i}$ the weight there is $q-2$.
+
+We use $\NN=\{0,1,\ldots\}$ and $\rf am=a(a+1)\cdots(a+m-1)$, with empty product $1$. The remaining Jacobi equations, for triples of tail elements, are
+\begin{equation}\label{jac}
+ \sum_{\mathrm{cyc}(i,j,l)} A(i,j)\,A(q+i+j,l)=0
+ \qquad (i,j,l\in\NN).
+\end{equation}
+The shift by $q$ occurs because $e_{2q+i+j}$ has tail index $q+i+j$.
+
+\begin{theorem}\label{row}
+Suppose $b:\NN\to K_0$ gives an antisymmetric array $A(i,j)=\Delta^ib_j$ satisfying \eqref{jac}. Then $b_0=0$. Either $b$ vanishes identically or there is a scalar $c\in K_0^\times$ for which one of the following identities holds on the entire positive ray.
+\[
+ b_j=c \quad(j\ge1),\qquad\text{or}\qquad
+ b_j=\frac{c\,j}{\rf{(j+q-1)}{q}} \quad(j\ge1).
+\]
+\end{theorem}
+We call a row of this form a \emph{model}.
+
+\subsection*{Proof strategy}
+If a rational function agrees with $b_j$ for all sufficiently large $j$, comparison at infinity recovers every $b_k$ (Section~\ref{sec:rational}). Rows with finitely many values reach this threshold by a separate argument using repeated finite blocks (Section~\ref{sec:finite}).
+
+For any remaining row, Section~\ref{limit} constructs a two-sided sequence $x$ by translating farther and farther along $b$. The construction keeps the equations with the original constants $b_k$ and makes $x_0-x_1$ transcendental. A pole of this difference must exist. At a pole, division by the square of a largest entry removes the linear term of the equations. Section~\ref{sec:poles} justifies the existence of a largest entry and classifies the resulting leading coefficients. A nonconstant leading profile forces a model row.
+
+The remaining possibility is that all entries have the same leading term wherever any entry has a pole. Section~\ref{sec:end} turns this local property into a global bound. The right half of $x$ lies in a finite extension of $\kk(x_0)$ of degree $D$, and each difference strictly reduces pole size as long as a pole survives. If $\Delta^Dx$ still had a pole, the first $D+1$ differences, starting with $x$ itself, would be linearly independent over $\kk(x_0)$. The resulting pole-free difference takes values in the constant field, and Jacobi then gives the contradiction.
+
+\subsection*{Formal statement}
+The accompanying Lean~4 sources, in the ancillary files and at \url{https://github.com/paglijoh-code/gap-algebras-three-forms}, use Lean~4.36.0 and the matching Mathlib release. They formalize the two theorems of this introduction. In namespace \texttt{Chain}, \texttt{isModel} proves the row theorem. The declaration \texttt{IsGap.classification} gives the normal forms. The two results \texttt{IsRow.isChain} and \texttt{IsChain.exists\_algebra} realize the tables, and \texttt{table\_unique} distinguishes them under graded isomorphism. The formal Witt row is scaled by $\rf qq$ relative to our displayed Witt basis, so its first positive entry is $1$. The axiom audit in \texttt{Chain/Axioms.lean} records only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for these declarations.
+
+\section{Reductions}
+
+\subsection{From rows to graded isomorphism classes}
+Replacing $e_i$ by $\lambda e_i$ for $i\ge q$ keeps $[e_1,e_i]=e_{i+1}$ and multiplies $b$ by $\lambda$. So Theorem \ref{row} leaves the rows $0$, $1$ (for $j\ge1$) and $j/\rf{(j+q-1)}q$. They come from the three examples. In the shift case, $e_1$ and $e_q$ act on the abelian ideal spanned by $e_i$, $i>q$, by commuting operators, and $[e_1,e_q]=e_{q+1}$ lies in that ideal, so the Jacobi identity holds. In the Witt case $[L_1,L_i]=(i-1)L_{i+1}$ gives $[e_1,e_i]=e_{i+1}$, and $[L_q,L_{q+j}]=jL_{2q+j}$ gives $b_j=j(q+j-2)!/(2q+j-2)!=j/\rf{(j+q-1)}q$.
+
+Thus two zero tests suffice, as claimed in the introduction. A graded isomorphism multiplies each $e_i$ by a nonzero scalar, so whether $[e_i,e_j]=0$ is an invariant. In the commuting tail $[e_q,e_{q+1}]=0$, while the other two have nonzero bracket here. In the shift $[e_{q+1},e_{q+2}]=0$, while for Witt this bracket has coefficient $A(1,2)=b_2-b_3$, and $b_3/b_2=\frac{3(q+1)}{2(2q+1)}\ne1$ since $q\neq1$.
+
+\subsection{The scalar commutator equation}
+If Theorem \ref{row} holds over an algebraic closure $\kk$ of $K_0$, then it holds over $K_0$ because the scalar $c$ is $b_1$ divided by a nonzero rational number. So let $\kk$ be algebraically closed of characteristic zero, and let $b:\NN\to \kk$ be as in Theorem \ref{row}. We call such a row a \emph{chain} for $q$. Antisymmetry gives $b_0=0$ and
+\begin{equation}\label{skew}
+ \Delta^ib_j=-\Delta^jb_i\qquad(i,j\ge0).
+\end{equation}
+Let $T$ be the forward shift and $D_m=1-T^m$, so that $\Delta=D_1$.
+
+A \emph{module} for $b$ is a sequence $x$ with values in a field extension of $\kk$, indexed by $\NN$ or $\ZZ$, such that for all $n$ and all $k\ge1$
+\begin{equation}\label{R}
+ x_n\,\Delta^kx_{n+q}-\Delta^kx_n\,x_{n+q+k}+b_k\,\Delta^{q+k}x_n=0 .
+\end{equation}
+Here $\Delta^kx_{n+q}$ means $(\Delta^kx)_{n+q}$. Rearranging gives the useful equivalent form
+\begin{equation}\label{Rq}
+ x_n\,D_q\Delta^kx_n=\Delta^kx_n\,(x_n-x_{n+q+k})+b_k\,\Delta^{q+k}x_n .
+\end{equation}
+The row $b$ itself is a module on $\NN$. Indeed $e_{q+j}$ sends $e_{q+n}$ to $\Delta^jb_n\,e_{2q+j+n}$, and \eqref{R} is the identity $[\mathrm{ad}\,e_q,\mathrm{ad}\,e_{q+k}]=b_k\,\mathrm{ad}\,e_{2q+k}$ applied to $e_{q+n}$.
+
+\begin{lemma}\label{easy}
+\textup{(a)} If $a\geq1$, then $\beta_j=\Delta^ab_{a+j}$ is a chain for $q+a$.
+\textup{(b)} If $x$ is a module for $b$ on $\ZZ$, so is $x'_n=(-1)^{q+1}x_{-n}$.
+\end{lemma}
+\begin{proof}
+(a) $e_1$ and the $e_i$ with $i\ge q+a$ span a subalgebra, with table $A(a+i,a+j)=\Delta^{i}\beta_j$.
+(b) We have $\Delta^kx'_n=(-1)^{q+1+k}\Delta^kx_{-n-k}$. Substituting, the left side of \eqref{R} for $x'$ at $n$ is $(-1)^{k+1}$ times the left side for $x$ at $-n-q-k$.
+\end{proof}
+
+\section{A rational tail suffices}\label{sec:rational}
+
+\begin{lemma}\label{rational}
+Suppose $b_j=B(j)$ for all large $j$, where $B$ is a rational function over an extension field of $\kk$. Then $b$ is a model.
+\end{lemma}
+\begin{proof}
+Suppose first that $B=c$ is constant. The row $s$ with $s_0=0$ and $s_j=c$ for $j\ge1$ satisfies \eqref{skew}. So $a=b-s$ satisfies \eqref{skew} and has finite support. For fixed $i$ and large $j$, $\Delta^ja_i=-\Delta^ia_j=0$. But $\Delta^ja_i=\sum_m(-1)^m\binom jma_{i+m}$ is a polynomial in $j$, because only finitely many terms are not zero. So it vanishes at $j=0$, that is, $a_i=0$. Hence $b=s$.
+
+Now let $B$ be nonconstant and expand at infinity, $B(z)=c_0z^d+\cdots$ with $c_0\ne0$, $d\in\ZZ$. As \eqref{R} holds for $x=b$ and all large $n$, it is an identity of rational functions with $x_n$ replaced by $B(z)$ and $x_{n+m}$ by $B(z+m)$. Let $E_k$ be the sum of the first two terms and write $(d)_m=d(d-1)\cdots(d-m+1)$. Put $A=\Delta^kB=(-1)^k(d)_kc_0z^{d-k}+\cdots$. By Taylor expansion at infinity
+\[
+ E_k=B(z)A(z+q)-A(z)B(z+q+k)=qBA'-(q+k)AB'+\cdots,
+\]
+because the products $BA$ cancel. The omitted terms have degree at most $2d-k-2$. So $E_k$ has degree at most $2d-k-1$, with coefficient at $z^{2d-k-1}$ equal to
+\[
+ c_0^2(-1)^k(d)_k\big[q(d-k)-(q+k)d\big]=-c_0^2(-1)^k(d)_k\,k(q+d).
+\]
+The last term $b_k\Delta^{q+k}B$ has degree at most $d-q-k$, with coefficient $b_kc_0(-1)^{q+k}(d)_{q+k}$ at that degree.
+\begin{itemize}
+\item If $d>1-q$ and $d\ne0$, take $k=1$. The coefficient of $E_1$ at $z^{2d-2}$ is not zero and $2d-2>d-q-1$, a contradiction.
+\item If $d=0$, write $B=c_0+az^{-r}+\cdots$ with $a\ne0$, $r\ge1$. The part of $E_1$ linear in $B-c_0$ is $-c_0D_q\Delta(B-c_0)$, with leading term $-c_0a\,r(r+1)q\,z^{-r-2}$. The quadratic part has degree at most $-2r-2$, and the last term at most $-r-q-1$. Both are less than $-r-2$, a contradiction.
+\item If $d<1-q$, then $2d-k-1<d-q-k$ and $(d)_{q+k}\ne0$, so $b_k=0$ for every $k\ge1$ and $B$ is constant, a contradiction.
+\item So $d=1-q$. Both contributions are at the same degree, and $(d)_{q+k}=(d)_k(-1)^q\rf{(q+k-1)}q$. Hence $b_k=c_0k/\rf{(q+k-1)}q$ for every $k\ge1$. For $k=1$ this gives $c_0=b_1\rf qq\in \kk$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Rows with finitely many values}\label{sec:finite}
+
+\begin{proposition}\label{finite}
+If $b$ takes only finitely many values, it is eventually constant.
+\end{proposition}
+\begin{proof}
+\emph{Case 1. Eventual periodicity.} Let $M$ be an eventual period. Let $x:\ZZ\to \kk$ be its periodic extension. For large $i$ and all $j$, \eqref{skew} gives
+$\Delta^{i+M}b_j=-\Delta^jb_{i+M}=-\Delta^jb_i=\Delta^ib_j$. So $\Delta^{i+M}x_j=\Delta^ix_j$ for all large $j$, and for all $j\in\ZZ$ since $x$ is periodic. Thus $x$ is killed by $T^M-1$ and by $(1-T)^i\big((1-T)^M-1\big)$. The roots of $T^M-1$ are simple and lie in $\kk$. So the first says that $x$ is a combination of sequences $\lambda^n$ with $\lambda^M=1$, and the second that each $\lambda\neq1$ that occurs has $(1-\lambda)^M=1$. If there is no such $\lambda$, then $x$ is constant and we are done. Embed $\QQ(\lambda)$ in $\CC$. Then $|\lambda|=|1-\lambda|=1$, so $\lambda$ is a primitive sixth root of unity. Let $\omega$ be one of the two. Then $x_n=c+\alpha\omega^n+\beta\omega^{-n}$. By periodicity \eqref{R} holds for $x$ at all $n$. Take $k=1$ and compare coefficients of $\omega^{2n}$, which is distinct from $1$, $\omega^{n}$, $\omega^{-n}$, $\omega^{-2n}$ as a character of $\ZZ$. This gives
+\[
+ \alpha^2\big(\omega^q(1-\omega)-(1-\omega)\omega^{q+1}\big)=\alpha^2\omega^q(1-\omega)^2=0 .
+\]
+So $\alpha=0$, and likewise $\beta=0$, and $x$ is constant.
+
+\emph{Case 2. No eventual period.} Then for every $N$ there are $m,m'\ge 2N$ with $b_{m-i}=b_{m'-i}$ for $1\le i\le N$ and $b_m\ne b_{m'}$. Otherwise, for some $N$, the last $N$ values would determine the next one from some point on, and $b$ would be eventually periodic since only finitely many windows of length $N$ exist and one of them would recur. Choose such $m_N,m'_N$ for each $N$. As the values lie in a finite set, we can pass to a subsequence along which $b_{m_N+n}$ and $b_{m'_N+n}$ are eventually constant for each $n\in\ZZ$. The limits are modules $x,x':\ZZ\to \kk$ with finitely many values, $x_n=x'_n$ for $n<0$ and $x_0\ne x'_0$.
+
+Put $\delta=x'-x$, $u_m=x_{1-q-m}$, $B_k=(-1)^qb_k$, $P_k=\Delta^ku_0$ and $r=\delta_1/\delta_0$. Subtract \eqref{R} for $x$ from \eqref{R} for $x'$ at $n=p-q-k$, for $p=0,1,2$ and $k\ge1$. The entries in the window $n,\dots,n+k$ do not change, except the last one when $p=q=2$.
+
+For $p=0$ we have $\Delta^kx_{-q-k}=(-1)^k\Delta^ku_1=(-1)^k(P_k-P_{k+1})$, and we get
+\begin{equation}\label{N0}
+ P_k-P_{k+1}=u_{k+1}+B_k .
+\end{equation}
+For $p=1$ we get $u_k(r-k)-rP_k+B_k(r-q-k)=0$. With $a_k=u_k+B_k$ this is
+\begin{equation}\label{N1}
+ k\,a_k=r(a_k-P_k)-qB_k .
+\end{equation}
+Subtracting \eqref{N1} at $k$ from the same equation at $k+1$ and using \eqref{N0} gives
+\[
+ k(a_{k+1}-a_k)=-a_{k+1}+r(2a_{k+1}-a_k)+(r+q)(B_k-B_{k+1}).
+\]
+The right side takes finitely many values, and so does $a_{k+1}-a_k$. Hence $a_{k+1}=a_k$ for all large $k$. Let $c$ be the eventual value. Then $c(1-r)=(r+q)(B_k-B_{k+1})$ for large $k$. If $r\ne-q$, then $B$ is eventually affine in $k$, and it takes finitely many values, so it is eventually constant and we are done.
+
+Suppose $r=-q$. Then $c(1+q)=0$, so $c=0$. For large $k$ this gives $u_k=-B_k$, and then \eqref{N1} gives $P_k=B_k$. Now take $p=2$. Let
+\[
+ f(k)=\tbinom k2\delta_0-k\delta_1+\delta_2,\qquad E_k=\sum_{j=0}^k(-1)^j\tbinom kju_{j-1},
+\]
+so that $E_k-E_{k+1}=P_k$. The result is
+\[
+ u_{k-1}f(k)+B_kf(q+k)=\delta_2E_k+\epsilon,
+\]
+with $\epsilon=0$ for $q>2$ and $\epsilon=\delta_0x'_2$ for $q=2$. For large $k$ the left side is $B_kf(q+k)-B_{k-1}f(k)$. Put $g_k=B_k-B_{k-1}$. Subtracting the equation at $k$ from that at $k+1$ and using $P_k=B_k$ gives
+\[
+ \tfrac{\delta_0}2(g_{k+1}-g_k)k^2+\mu_kk+\nu_k=0,
+\]
+where $\mu_k,\nu_k$ lie in a finite set. Only finitely many quadratic polynomials occur here. Those with nonzero leading coefficient have finitely many roots in total. So $g_{k+1}=g_k$ for large $k$. Then $B$ is eventually affine with finitely many values, hence eventually constant.
+\end{proof}
+
+\section{Limits with a transcendental entry}\label{limit}
+
+From now on \emph{suppose that $b$ is not a model}. We look for a contradiction.
+
+The row $\beta_j=\Delta b_{j+1}$ is a chain for $q+1$. If $\Delta b$ took finitely many values, $\beta$ would be eventually constant by Proposition \ref{finite}, so $b$ would be eventually affine and hence a model by Lemma \ref{rational}. So there are $m_1<m_2<\cdots$ such that the $\Delta b_{m_r}$ are pairwise distinct. Let $K$ be the ultrapower of $\kk$ for a nonprincipal ultrafilter on the indices $r$, and
+\[
+ x_n=\big[(b_{m_r+n})_r\big]\in K\qquad(n\in\ZZ),
+\]
+where we fill any undefined initial entries with zero. For each fixed $n,k$ the relation \eqref{R} involves only finitely many coordinates, so it holds on a cofinite set of indices $r$ and passes to $K$. The class $w=x_0-x_1$ differs from every constant, since any prescribed value occurs among the chosen differences at most once. As $\kk$ is algebraically closed, $w$ is transcendental over $\kk$.
+
+A \emph{place} is a valuation ring $\kk\subseteq\mathcal O\subsetneq K$ with fraction field $K$. We write its valuation multiplicatively, $\abs{\,\cdot\,}$ with values in an ordered abelian group together with $0$. So $\abs a\le1$ if and only if $a\in\mathcal O$, and $\abs a=1$ for $a\in \kk^\times$. An element $a$ has a \emph{pole} if $\abs a>1$. The residue field $\rk$ contains $\kk$. We use the standard fact that if $t\in K$ is transcendental over a subfield $\kk'\supseteq \kk$, then $t$ has a pole at some place containing $\kk'$. Indeed, by the valuation domination theorem \cite[Tag 00IA]{Stacks} there is a valuation ring of $K$ dominating the local ring $\kk'[1/t]_{(1/t)}$. Its maximal ideal contains $1/t$.
+
+\section{The leading terms at a place with poles}\label{sec:poles}
+
+Fix a place at which some $x_n$ has a pole. The goal of this section is the following.
+
+\begin{proposition}\label{flat}
+At every place where some $x_n$ has a pole, $\abs{x_n/x_0-1}<1$ for all $n\in\ZZ$.
+\end{proposition}
+In particular $x_0$ then has a pole. We say that $x$ is \emph{flat} at such a place.
+
+\subsection{Maximal poles}
+
+\begin{lemma}\label{binomial}
+Let $0\le m\le D$ be integers and let $y_0,\dots,y_m$ in a field of characteristic zero satisfy
+$\sum_{r=0}^m(-1)^r\binom{D+l}{D-r}y_r=0$ for $l=1,\dots,m+1$. Then all $y_r=0$.
+\end{lemma}
+\begin{proof}
+Divide by $\binom{D+l}{D-m}$. The coefficient of $y_r$ becomes a nonzero constant times $(l+r+1)(l+r+2)\cdots(l+m)$, a polynomial in $l$ of degree $m-r$. Polynomials of distinct degrees at most $m$ are independent on $m+1$ points.
+\end{proof}
+
+We call \eqref{R} with all $b_k$ replaced by $0$ the \emph{commuting equation}. The next computation is used several times. Suppose $y$ satisfies the commuting equation on an interval, $y_h\neq0$, $y_{h-l}=0$ for $1\le l\le L$, where $1\le L\le q$ and the block $[h-L,h]$ lies in the interval, and $a\ge h+q$ is the first index at or after $h+q$ with $y_a\ne0$. Put $D=a-h-q$ and use $n=h-l$, $k=D+l$, so that $n+q+k=a$. As $y_n=0$, we get $\Delta^{D+l}y_{h-l}=0$, that is
+\begin{equation}\label{bin}
+ \sum_{r=0}^{\min(q-1,D)}(-1)^r\binom{D+l}{D-r}y_{h+r}=0\qquad(1\le l\le L).
+\end{equation}
+The sum stops at $q-1$ because $h+q\leq h+r\le h+D<a$ for $q\le r\le D$. If $L>\min(q-1,D)$, Lemma \ref{binomial} contradicts $y_h\ne0$. So
+\begin{equation}\label{gap}
+ L=q \implies \text{no such $a$ exists},\qquad a\text{ exists}\implies  D\ge L.
+\end{equation}
+
+\begin{lemma}\label{max}
+If some $x_n$ with $n\ge n_0$ has a pole, then $\abs{x_n}$, $n\ge n_0$, attains a maximum. The same holds for $n\in\ZZ$.
+\end{lemma}
+\begin{proof}
+Renumber so that $n_0=0$, let $x_p$ have a pole, and suppose there is no maximum. Then for each finite interval $[0,N]$ there is a first index at which $\abs x$ exceeds all its values on $[0,N]$. Let $n_1$ be this index for $N=\max(q-1,p)$ and $j$ this index for $N=n_1+q$. So $\abs{x_i}<\abs{x_j}$ for $0\le i<j$. Let $h$ be the first index in $[0,j-q]$ where $\abs x$ is maximal on $[0,j-q]$. Since $n_1<j-q$, we have $\abs{x_h}>1$ and $h\ge q$. Let $y_i$ be the residue of $x_i/x_h$ for $0\le i\le j-q$. Then $y_h=1$ and $y_i=0$ for $i<h$. Dividing \eqref{R} by $x_h^2$ shows that $y$ satisfies the commuting equation on $[0,j-q]$. By \eqref{gap} with $L=q$, $y_i=0$ for $h+q\le i\le j-q$.
+
+Now put $D=j-h-q\ge0$ and use \eqref{R} with $n=h-l$, $k=D+l$, $1\le l\le q$, divided by $x_hx_j$. In the first term $x_n/x_h$ has residue $0$ and $\Delta^kx_{n+q}/x_j$ is in $\mathcal O$. In the third, $\Delta^{q+k}x_n/x_j$ is in $\mathcal O$ and $\abs{1/x_h}<1$. In the second, $x_{n+q+k}=x_j$ and all indices in $\Delta^kx_n$ are at most $j-q$. So $\Delta^{D+l}y_{h-l}=0$ for $1\le l\le q$. This is \eqref{bin} with $L=q$, and Lemma \ref{binomial} gives $y_h=0$, a contradiction.
+
+The statement for $\ZZ$ follows by applying the first part to $x$ and to its reversal (Lemma \ref{easy}).
+\end{proof}
+
+\subsection{Commuting sequences}
+
+\begin{lemma}\label{commuting}
+Let $F$ be a field of characteristic zero and let $y:\NN\to F$ satisfy the commuting equation for all $n$ and $k$ and have infinite support. Then on some entire final ray $y$ is either a nonzero constant or of the form
+\[
+ y_n=\frac{C}{\rf{(n+a)}q},
+\]
+where $C\in F^\times$ and $a\in F$ with $n+a\ne0$ for all large $n$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Eventual nonvanishing.} By \eqref{gap} no nonzero term comes directly after $q$ or more zeros. Suppose there are infinitely many zeros. Then the zeros form infinitely many finite runs, eventually of length less than $q$. Let $L\ge1$ be the largest length that occurs infinitely often, and stay beyond the last longer run. Let $y_h\ne0$ come directly after a run of length $L$. By \eqref{gap} the next nonzero index $a\ge h+q$ satisfies $a\ge h+q+L$. So $y_{h+q},\dots,y_{h+q+L-1}$ vanish, and by the choice of $L$ this is a full run and $y_{h+P}\ne0$ with $P=q+L$. The same applies at $h+P,h+2P,\dots$.
+
+Take $D=L$ in \eqref{bin}. These are $L$ equations for $y_h,\dots,y_{h+L}$. As in Lemma \ref{binomial}, the coefficients of $y_{h+1},\dots,y_{h+L}$ are, after division by a common factor in each row, polynomials in $l$ of distinct degrees $0,\dots,L-1$. So the solutions form a line. The sequence $\binom{L+r}{L}$ is a solution because it is a polynomial in $r$ of degree $L$ that vanishes at $r=-1,\dots,-L$, so its difference of order $L+l$ is zero. Therefore
+\begin{equation}\label{run}
+ y_{h+r}=\binom{L+r}{r}y_h
+\end{equation}
+for $0\le r\le L$. We extend this to $0\le r\le q$, for all such starts $h$ at once, by induction. The commuting equation for $k=1$ is
+\begin{equation}\label{one}
+ (2y_n-y_{n+1})\,y_{n+q+1}=y_n\,y_{n+q}.
+\end{equation}
+Let $L\le r<q$ and suppose \eqref{run} holds up to $r$ at every start. Take $n=h+r$. Then $n+q=(h+P)+(r-L)$ and $r-L+1\le r$, so $y_{n+q}/y_{n+q+1}=(r-L+1)/(r+1)$. Hence $y_{n+1}/y_n=2-\frac{r-L+1}{r+1}=\frac{r+1+L}{r+1}$, which is \eqref{run} for $r+1$. For $r=q$ this contradicts $y_{h+q}=0$.
+
+\emph{Step 2. Ratios of consecutive entries.} Drop finitely many terms so that all $y_n\ne0$, and put $t_n=1-y_{n+1}/y_n$. Then \eqref{one} says $y_{n+q}/y_{n+q+1}=1+t_n$, so $1+t_n\neq0$ and
+\begin{equation}\label{tq}
+ t_{n+q}=\frac{t_n}{1+t_n}.
+\end{equation}
+Dividing the commuting equation by $y_ny_{n+q+k}$ yields
+\begin{equation}\label{tk}
+ \sum_{j=0}^k(-1)^j\binom kj\Big(\prod_{i=j}^{k-1}(1+t_{n+i})-\prod_{i=0}^{j-1}(1-t_{n+i})\Big)=0 .
+\end{equation}
+For $k=3$ this is
+\begin{equation}\label{t3}
+ t_nt_{n+1}-2t_nt_{n+2}+t_{n+1}t_{n+2}=0.
+\end{equation}
+So among three consecutive $t$'s, exactly two nonzero ones are impossible. By \eqref{tq}, $t_{n+q}=0$ if and only if $t_n=0$. If two consecutive $t$'s are nonzero, so are all later ones. Then all are, since $t_m=0$ would give $t_{m+jq}=0$ for all $j$. If all $t_n$ are zero, $y$ is constant. It remains to rule out a mixture of zeros and nonzeros. In that case the zero pattern repeats with period $q$ and \eqref{t3} forces successive nonzero positions to be at distance at least $3$. Let $n$ and $n+d$ be successive nonzero positions and take $k=d+2$ in \eqref{tk}. Among $t_n,\dots,t_{n+k-1}$ only $t_n$ and $t_{n+d}$ are nonzero. The constant term and the linear terms of \eqref{tk} vanish because $\sum_j(-1)^j\binom kj=0$. The coefficient of $t_nt_{n+d}$ is
+\[
+ 1-\sum_{j=d+1}^{d+2}(-1)^j\binom{d+2}j=1+(-1)^d(d+1)\ne0,
+\]
+a contradiction.
+
+So we may assume that all $t_n\ne0$. Dividing \eqref{t3} by $t_nt_{n+1}t_{n+2}$ shows that $1/t_n$ is affine in $n$, and \eqref{tq} says $1/t_{n+q}=1/t_n+1$. So $1/t_n=(n+a+q)/q$ for some $a$, and $y_{n+1}/y_n=1-t_n=(n+a)/(n+a+q)$. As this is defined and not zero, $n+a\ne0$, and the formula follows.
+\end{proof}
+
+\subsection{The second alternative gives a model}
+
+\begin{lemma}\label{linear}
+Let $F\supseteq \kk$ be a field, $a\in F$ with $n+a\neq0$ for all $n\in\NN$, $z_n=n+a$ and $c_k=\rf qk$. Let $G:\NN\to F$ and $B_k\in F$. Define sequences $G_k$ by $G_0=G$ and $G_{k+1}=(q+k)G_k+z\,\Delta G_k$, and suppose that for all $k\ge1$
+\begin{equation}\label{L}
+ D_qG_k-c_kD_{q+k}G=B_kc_{q+k}.
+\end{equation}
+Then there is $\sigma\in F$ with $B_k=\sigma k/\rf{(q+k-1)}q$ for all $k\ge1$. If moreover all $B_k=0$ and $G$ vanishes at $n=0$ and $n=1$, then $G=0$.
+\end{lemma}
+\begin{proof}
+For $G=\sigma z$ we have $\Delta z=-1$, so $G_k=\sigma\rf{(q-1)}kz$, and the left side of \eqref{L} is
+\[
+ \sigma\big(c_k(q+k)-q\,\rf{(q-1)}k\big)=\sigma c_k\frac{(q+k)(q+k-1)-q(q-1)}{q+k-1}=\sigma c_k\frac{k(2q+k-1)}{q+k-1}.
+\]
+As $c_{q+k}=c_k\rf{(q+k)}q$, this is $c_{q+k}\,\sigma k/\rf{(q+k-1)}q$. Since the equations are linear and $B_1$ is a nonzero multiple of $\sigma$ in this example, we can subtract such a solution and assume $B_1=0$. We show that all $B_k=0$.
+
+Let $H=\Delta G$. For $k=1$, $G_1=qG+zH$ and \eqref{L} reads $z_nH_n=(z_n+2q)H_{n+q}$. So $U_n=z_n(z_n+q)H_n$ is $q$-periodic. By the recursion,
+\[
+ G_k-c_kG=\sum_{i=1}^kp_i(z)\,\Delta^{i-1}H,\qquad\deg p_i\le i,\quad p_k(z)=\rf zk .
+\]
+On each residue class modulo $q$ the terms $H_{n+m}$ are rational functions of $z$ with $H_{n+m}=U_{n+m}z^{-2}+O(z^{-3})$. For $k=3$ the sum is therefore $z\,\Delta^2U_n+O(1)$, where the $O(1)$ term is constant up to $O(z^{-1})$ on the class. Applying $D_q$ gives $-q\,\Delta^2U_n+O(z^{-1})$. The rest of the left side of \eqref{L} is $c_3(D_q-D_{q+3})G=-c_3\sum_{i=0}^{2}H_{n+q+i}=O(z^{-2})$. So $\Delta^2U_n=-B_3c_{q+3}/q$ does not depend on $n$. A periodic sequence with constant second difference is constant, so $U$ is constant.
+
+Now $H=U/(z(z+q))$ is a single rational function, $\Delta^{i-1}H$ has degree at most $-i-1$, and $G_k-c_kG$ has degree at most $-1$. So the left side of \eqref{L} tends to $0$ at infinity for every $k$, and $B_k=0$.
+
+For the last statement, $B=0$ forces $\sigma=0$, so the above applies to $G$ itself. If $G$ vanishes at $0$ and $1$, then $H_0=0$, so $U=0$, $G$ is constant, and $G=0$.
+\end{proof}
+
+\begin{lemma}\label{witt}
+Suppose that $\xi\in K$ has a pole and that for all large $n$ the quotient $x_n/\xi$ is in $\mathcal O$ with residue $C/\rf{(n+a)}q$, where $C\ne0$ and $n+a\ne0$. Then $b$ is a model.
+\end{lemma}
+\begin{proof}
+Drop finitely many terms and renumber so that the formula holds for all $n\geq0$, and $n+a\ne0$ in $\rk$ for all $n\ge0$. All $x_n$ now have the same absolute value, which we call $M>1$. Since the residues of $x_0/\xi$ and $x_1/\xi$ differ, $\abs{x_0-x_1}=M$. Put
+\[
+ z_0=\frac{qx_1}{x_0-x_1},\qquad z_n=z_0+n,\qquad C'=x_0\rf{z_0}q,\qquad x_n=\frac{C'+g_n}{\rf{z_n}q}.
+\]
+From $x_1/x_0$ having residue $a/(a+q)$, the residue of $z_0$ is $a$. So all $z_n+i$ with $n,i\ge0$ are units of $\mathcal O$, $\abs{C'}=M$, and $\abs{g_n}<M$ for all $n$. By construction $g_0=0$, and $x_1/x_0=z_0/(z_0+q)$ gives $g_1=0$.
+
+Define $g_{0,n}=g_n$ and $g_{k+1,n}=(q+k)g_{k,n}+z_n(g_{k,n}-g_{k,n+1})$. Induction on $k$, using
+\[
+ \Delta\Big(\frac{f_n}{\rf{z_n}m}\Big)=\frac{mf_n+z_n\Delta f_n}{\rf{z_n}{m+1}},
+\]
+gives $\Delta^kx_n=(C'c_k+g_{k,n})/\rf{z_n}{q+k}$. Substitute this in \eqref{R}. All three terms have denominator $\rf{z_n}{2q+k}$. After division by $-C'$ we get
+\begin{equation}\label{g}
+ D_qg_{k,n}-c_kD_{q+k}g_n+\frac{g_{k,n}g_{n+q+k}-g_ng_{k,n+q}}{C'}=b_k\Big(c_{q+k}+\frac{g_{q+k,n}}{C'}\Big).
+\end{equation}
+
+Let $\beta=\max(1,\abs{g_0},\dots,\abs{g_q})<M$. We claim $\abs{g_n}\le\beta$ for all $n$. Suppose it holds up to $n+q$. For $k=1$ the first two terms of \eqref{g} are $z_n\Delta g_n-(z_n+2q)\Delta g_{n+q}$. So $g_{n+q+1}$ has coefficient $z_n+2q$ there, which is a unit. In the other terms $g_{n+q+1}$ appears with coefficients of absolute value less than $1$, since they contain $g_n/C'$, $g_{1,n}/C'$ or $1/C'$. All terms without $g_{n+q+1}$ have absolute value at most $\beta$. This proves the claim. It follows that $\abs{g_{k,n}}\le\beta$ for all $k,n$.
+
+If $\beta>1$, divide \eqref{g} by some $g_i$ with $\abs{g_i}=\beta$, $i\le q$, and reduce. The quotients by $C'$ and the right side disappear. So the residues $G_n$ of $g_n/g_i$ satisfy \eqref{L} with all $B_k=0$. Also $G$ vanishes at $0$ and $1$, and it is not zero at $i$. This contradicts Lemma \ref{linear}.
+
+So $\beta=1$. Reduce \eqref{g} directly. The quotients by $C'$ disappear, because $\abs{C'}>1$, and the residues of $g_n$ satisfy \eqref{L} with $B_k=b_k$. By Lemma \ref{linear}, $b_k=\sigma k/\rf{(q+k-1)}q$ for all $k\ge1$, with $\sigma=b_1\rf qq\in \kk$. So $b$ is a model.
+\end{proof}
+
+\subsection{Finitely many poles}
+
+\begin{lemma}\label{few}
+If $x_n$ has a pole for at least one and at most finitely many $n\in\ZZ$, then $b$ is a model.
+\end{lemma}
+\begin{proof}
+Let $\xi$ be an entry of largest absolute value and $h_i\in\rk$ the residue of $x_i/\xi$. Translate the index so that $h$ is supported in $[0,s-1]$ with $h_0h_{s-1}\ne0$. For $l\ge0$ put
+\[
+ T_l(k)=\Delta^kh_{-l}=\sum_{i=0}^{s-1}(-1)^{i+l}\binom k{i+l}h_i .
+\]
+This is a polynomial in $k$ of degree exactly $l+s-1$. From $\Delta^{k+1}h_{-l-1}=\Delta^kh_{-l-1}-\Delta^kh_{-l}$,
+\begin{equation}\label{pascal}
+ T_{l+1}(k+1)=T_{l+1}(k)-T_l(k).
+\end{equation}
+Let $l_0\geq q$ be such that $x_n\in\mathcal O$ for $n\le-l_0$, and write $X_n$ for the residue of $x_n$ when $x_n\in\mathcal O$. Let $l\ge l_0$ and let $k$ be large, so that $x_{q+k-l}\in\mathcal O$. Dividing \eqref{R} at $n=-l$ by $\xi$ and reducing gives
+\begin{equation}\label{X}
+ T_l(k)\,X_{q+k-l}=T_l(k+q)\,b_k+T_{l-q}(k)\,X_{-l}.
+\end{equation}
+The equation for $(l+1,k+1)$ contains the same $X_{q+k-l}$. Eliminating it,
+\begin{equation}\label{elim}
+ T_l(k+q)T_{l+1}(k+1)\,b_k-T_l(k)T_{l+1}(k+q+1)\,b_{k+1}=\rho_l(k)
+\end{equation}
+for large $k$, with a polynomial $\rho_l$. If for some $l\ge l_0$ the determinant of \eqref{elim} for $l$ and $l+1$, as linear equations for $b_k,b_{k+1}$, is not the zero polynomial, then $b_k$ is a rational function of $k$ for large $k$, and $b$ is a model by Lemma \ref{rational}.
+
+Suppose these determinants vanish for all $l\ge l_0$. As no $T_l$ is the zero polynomial, this says that for $l\ge l_0$
+\[
+ \Phi_l(k)=\frac{T_l(k)\,T_{l+2}(k+1)}{T_{l+1}(k)\,T_{l+1}(k+1)}
+\]
+satisfies $\Phi_l(k+q)=\Phi_l(k)$. A periodic rational function in characteristic zero is constant, so $\Phi_l=\gamma$. Let $r=T_{l+2}/T_{l+1}$. By \eqref{pascal}, $T_l(k)=T_{l+1}(k)-T_{l+1}(k+1)$ and $T_{l+2}(k+1)/T_{l+1}(k)=r(k)-1$. So
+\[
+ \gamma=\frac{T_{l+2}(k+1)}{T_{l+1}(k+1)}-\frac{T_{l+2}(k+1)}{T_{l+1}(k)}=r(k+1)-r(k)+1 .
+\]
+Hence $r(k)-(\gamma-1)k$ is periodic, and $r$ is affine. As $\deg T_{l+2}=\deg T_{l+1}+1$, its slope is not zero. So $T_{l+1}/T_l$ is affine and not constant for every $l>l_0$.
+
+Fix $l>l_0$ and put $m_l=l+s-1$. Since $T_{l+1}(l)=0$ and $T_l(l)=(-1)^lh_0\ne0$, the affine ratio has its zero at $l$. Comparing leading coefficients in the binomial sums gives
+\[
+ \frac{T_{l+1}(k)}{T_l(k)}=-\frac{k-l}{m_l+1}.
+\]
+Substituting in \eqref{pascal} yields
+\[
+ \frac{T_l(k+1)}{T_l(k)}=\frac{k+s}{k-l+1}.
+\]
+The rising factorial $\rf{(k-l+1)}{m_l}$ has the same shift ratio. Their quotient is a periodic rational function and is therefore constant. Thus, for $\tau=s-1$ and some $A_l\ne0$,
+\[
+ T_l(k)=A_l\,(k+\tau)(k+\tau-1)\cdots(k+\tau-m_l+1).
+\]
+Let $l>l_0+q$ and $\alpha_l=A_{l-q}/A_l$. Multiplying \eqref{X} by $\rf{(k+\tau-m_l+1)}q/T_l(k)$ gives, for large $k$,
+\[
+ \rf{(k+\tau-m_l+1)}q\,X_{q+k-l}=\rf{(k+\tau+1)}q\,b_k+\alpha_lX_{-l}.
+\]
+Passing from $(l,k)$ to $(l+1,k+1)$ does not change the left side. So
+\[
+ \rf{(k+\tau+2)}q\,b_{k+1}-\rf{(k+\tau+1)}q\,b_k=\alpha_lX_{-l}-\alpha_{l+1}X_{-l-1}
+\]
+does not depend on $k$. Thus $\rf{(k+\tau+1)}q\,b_k$ is affine in $k$ for large $k$, so $b$ has a rational tail over $\rk$, and Lemma \ref{rational} applies.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{flat}}
+By Lemma \ref{max} there is an entry $\xi$ of largest absolute value among all $x_n$, $n\in\ZZ$. Let $y_n$ be the residue of $x_n/\xi$. Dividing \eqref{R} by $\xi^2$ shows that $y:\ZZ\to\rk$ is a nonzero solution of the commuting equation.
+
+\emph{$y$ has infinite support to the right.} By Lemma \ref{commuting}, $y$ is eventually constant or eventually $C/\rf{(n+a)}q$. The second is excluded by Lemma \ref{witt}, since $b$ is not a model. So $y_n=C\ne0$ for large $n$. If $y_m=C$ for all $m>n$, then \eqref{one} gives $(2y_n-C)C=y_nC$, so $y_n=C$. Hence $y$ is constant on $\ZZ$, which is the claim.
+
+\emph{$y$ has infinite support to the left.} Apply the previous case to the reversal of $x$.
+
+\emph{$y$ has finite support.} Let $h$ be the last index with $y_h\ne0$. Suppose that some $x_n$ with $n\ge h+q$ has a pole. By Lemma \ref{max} there is an entry $\eta$ of largest absolute value among these. Let $u_m$ be the residue of $x_{h+q+m}/\eta$ for $m\ge0$. Then $u:\NN\to\rk$ is a nonzero solution of the commuting equation. Divide \eqref{R} at $n=h$ by $\xi\eta$. In the third term $\abs{\Delta^{q+k}x_h}\le\abs\xi$ and $\abs\eta>1$, so it disappears. In the second, $y_{h+j}=0$ for $j\ge1$. We obtain $y_h\Delta^ku_0-y_hu_k=0$, that is
+\[
+ \Delta^ku_0=u_k\qquad(k\ge1).
+\]
+If $u$ has finite support, the left side is a nonzero polynomial in $k$ and the right side is zero for large $k$, a contradiction. If $u$ has infinite support, then as above it is constant, by Lemmas \ref{commuting} and \ref{witt} and \eqref{one}. Then $k=1$ gives $u_0=2u_1$, so $u=0$, a contradiction. So there are no poles at $n\ge h+q$. By reversal there are none far to the left. Thus there are finitely many poles, and Lemma \ref{few} makes $b$ a model, a contradiction. \qed
+
+\section{Bounding the number of differences}\label{sec:end}
+
+We keep the module $x$ of Section \ref{limit}. Let $\mathcal O_0$ be a place where $w=\Delta x_0$ has a pole. At $\mathcal O_0$ some $x_n$ has a pole, so $x$ is flat there and $x_0$ is transcendental over $\kk$. In this section ``$\Delta^ax$ has a pole at $\mathcal O$'' means that $\Delta^ax_n$ has a pole for some $n\ge0$.
+
+\subsection{A finite extension}
+Each $x_n$ is algebraic over $\kk(x_0)$. Otherwise there would be a place containing $\kk(x_0)$ where $x_n$ has a pole. By flatness $x_0$ would have a pole there, which it does not. In \eqref{R} for $k=1$ the coefficient of $x_{n+q+1}$ is $x_{n+1}-2x_n+(-1)^{q+1}b_1$. At $\mathcal O_0$ this has the same leading term as $-x_0$, so it is not zero. Hence $x_{n+q+1}\in \kk(x_n,\dots,x_{n+q})$, and all $x_n$ with $n\ge0$ lie in $F=\kk(x_0,\dots,x_q)$, with
+\[
+ D:=[F:\kk(x_0)]<\infty .
+\]
+
+\subsection{Orders decrease strictly}
+\begin{lemma}\label{orders}
+Let $\mathcal O$ be a place and $a\ge1$ such that $\Delta^ax$ has a pole at $\mathcal O$. Then $\abs{\Delta^ax_n}$ is the same for all $n\ge0$, and if $s_a$ is one of these entries, all $\Delta^ax_n/s_a$ have the same nonzero residue. If $\mu_a$ denotes this absolute value and $\mu_0=\abs{x_0}$, then $\mu_0>\mu_1>\dots>\mu_a>1$, and $\abs{\Delta^{a+1}x_n}<\mu_a$ for all $n\ge0$.
+\end{lemma}
+\begin{proof}
+If $\Delta^ax$ has a pole, so do $\Delta^{a'}x$ for $1\le a'<a$ and $x$. So $x$ is flat at $\mathcal O$, and $\abs{\Delta x_n}<\mu_0$ for all $n$. We use induction on $a$.
+
+Write $z=\Delta^ax$ and $\beta=\max(1,\abs{z_0},\ldots,\abs{z_{q-1}})$. We bound all $z_n$ by $\beta$. If $z_{n+q}$ is the first exception, then \eqref{Rq} with $k=a$ gives
+\[
+ x_n(z_n-z_{n+q})=z_n(x_n-x_{n+q+a})+b_a\Delta^qz_n.
+\]
+The left side has absolute value $\mu_0\abs{z_{n+q}}$. By flatness the first term on the right has absolute value less than $\mu_0\beta$. The binomial formula bounds the second by $\abs{z_{n+q}}$, since all coefficients are constants. Both bounds are strictly smaller than the left side, which contradicts the ultrametric inequality. Thus the maximum is attained in the initial block and $\beta>1$.
+
+\emph{The case $a=1$.} Let $s$ be an entry $\Delta x_i$ with $\abs s=\beta$, $i\ge0$, and $V_n$ the residue of $\Delta x_n/s$. By \eqref{Rq} for $k=1$, $\abs{D_q\Delta x_n}\le\beta^2/\mu_0<\beta$, so $V$ is $q$-periodic. Let $S$ be the sum of $V$ over a period. The element $x_0D_q\Delta x_n/s^2$ is in $\mathcal O$. Let $E_n$ be its residue. For $k\ge1$ divide \eqref{Rq} by $s^2$ and reduce. On the left we may replace $x_n$ by $x_0$, because $\abs{x_n/x_0-1}<1$, and $D_q\Delta^kx=\Delta^{k-1}(D_q\Delta x)$. The term with $b_k$ disappears because $\abs s>1$. So
+\[
+ \Delta^{k-1}E_n=\Delta^{k-1}V_n\sum_{i=0}^{q+k-1}V_{n+i}=\Delta^{k-1}V_n\Big(S+\sum_{i=0}^{k-1}V_{n+i}\Big).
+\]
+For $k=1$ this says $E=SV+V^2$. Substituting,
+\begin{equation}\label{V}
+ \Delta^{k-1}(V^2)_n=\Delta^{k-1}V_n\sum_{i=0}^{k-1}V_{n+i}\qquad(k\ge1).
+\end{equation}
+For $k=3$ this is $V_nV_{n+1}-2V_nV_{n+2}+V_{n+1}V_{n+2}=0$. So exactly two nonzero values among three consecutive ones are impossible. If two consecutive values are nonzero, so are all later ones, and by periodicity all. As $V$ is not zero, either no $V_n$ is zero or consecutive nonzero positions $n,n+d$ have $d\ge3$. In the second case take $k=d+2$ in \eqref{V} and put $\alpha=V_n$, $\alpha'=V_{n+d}$, $\epsilon=(-1)^d(d+1)$. We get $\alpha^2+\epsilon\alpha'^2=(\alpha+\epsilon\alpha')(\alpha+\alpha')$, so $(1+\epsilon)\alpha\alpha'=0$, which is false. So no $V_n$ is zero. Dividing the equation for $k=3$ by $V_nV_{n+1}V_{n+2}$ shows that $1/V$ is affine in $n$. It is periodic, so $V$ is constant. This proves the lemma for $a=1$, with $\mu_1=\beta<\mu_0$.
+
+\emph{The case $a\ge2$.} By induction the residues of $\Delta x_n/s_1$ are a constant $V\ne0$, and $\abs{\Delta^ax_n}<\mu_{a-1}$, so $\beta<\mu_{a-1}$. Let $s$ be an entry of $\Delta^ax$ with $\abs s=\beta$ and $Y_n$ the residue of $\Delta^ax_n/s$. By \eqref{Rq} for $k=a$, $\abs{D_q\Delta^ax_n}\le\beta\mu_1/\mu_0<\beta$, so $Y$ is $q$-periodic. Dividing \eqref{Rq} for $k=a$ and $k=a+1$ by $s\,s_1$, we find for the residue $E_n$ of $x_0D_q\Delta^ax_n/(s\,s_1)$
+\[
+ E_n=(q+a)V\,Y_n,\qquad \Delta E_n=(q+a+1)V\,\Delta Y_n .
+\]
+The terms with $b_a$ and $b_{a+1}$ disappear because $\abs{s_1}>1$. So $V\Delta Y_n=0$ and $Y$ is constant. It is not zero, and the lemma follows with $\mu_a=\beta$.
+\end{proof}
+
+\subsection{No poles after a bounded number of differences}
+We claim that $\Delta^Dx$ has no pole at any place. Suppose it has one at $\mathcal O$. By Lemma \ref{orders} the $D+1$ elements $x_0,\Delta x_0,\dots,\Delta^Dx_0$ of $F$ have distinct absolute values $\mu_0>\dots>\mu_D>1$. As $\mu_0>1$, a nonzero polynomial in $x_0$ over $\kk$ of degree $m$ has absolute value $\mu_0^m$, so the nonzero elements of $\kk(x_0)$ have absolute values $\mu_0^m$, $m\in\ZZ$. The numbers $\mu_0^m\mu_i$ are distinct for distinct $(m,i)$, because $\mu_0^m\mu_i$ lies in the interval $(\mu_0^m,\mu_0^{m+1}]$. So in a nontrivial linear combination of the $\Delta^ix_0$ over $\kk(x_0)$ the nonzero terms have distinct absolute values, and the sum is not zero. These $D+1$ elements are thus independent over $\kk(x_0)$, contradicting $[F:\kk(x_0)]=D$.
+
+An element of $K$ that is not in $\kk$ is transcendental over $\kk$ and has a pole somewhere. So
+\[
+ f_n:=\Delta^Dx_n\in \kk\qquad(n\ge0).
+\]
+
+\subsection{Conclusion}
+At $\mathcal O_0$ both $x$ and $\Delta x$ have poles. By Lemma \ref{orders}, for each $m\ge1$ and $n\ge0$ the difference $x_n-x_{n+m}=\sum_{i<m}\Delta x_{n+i}$ has a pole at $\mathcal O_0$, since its quotient by $s_1$ has residue $mV\ne0$. By \eqref{R} with $k=D$,
+\[
+ x_nf_{n+q}-f_nx_{n+q+D}=-b_D\Delta^qf_n\in \kk\qquad(n\ge0).
+\]
+Division by $x_0$ and reduction at $\mathcal O_0$ give $f_{n+q}=f_n$. So $f_n(x_n-x_{n+q+D})\in \kk$. The second factor has a pole, so $f_n=0$ for all $n\ge0$.
+
+Let $a$ be the least integer with $\Delta^ax_n=0$ for all $n\ge0$. As $\Delta x_0=w\ne0$, $a\ge2$. Then $\Delta^{a-1}x$ is a nonzero constant $\theta$ on $\NN$, and \eqref{R} with $k=a-1\geq1$ reads $\theta(x_n-x_{n+q+a-1})=0$. But this difference has a pole at $\mathcal O_0$. This contradiction proves Theorems~\ref{row} and~\ref{main}. \qed
+
+\section*{Acknowledgements and use of AI}
+OpenAI Codex found a first proof with a different treatment of finite alphabets and a different final argument. Claude (Anthropic) developed the present proof and Lean formalization and wrote the first text. OpenAI Codex then revised the exposition, including the estimate for successive differences, and Claude checked the revision. Both systems worked under the author's direction and were also used to search the literature. The informal text has been reviewed only by AI systems.
+
+\begin{thebibliography}{9}
+\bibitem{BKT} T.~Barron, D.~Kerner and M.~Tvalavadze, \emph{On varieties of Lie algebras of maximal class}, Canad. J. Math. \textbf{67} (2015), 55--89. \href{https://doi.org/10.4153/CJM-2014-008-x}{doi:10.4153/CJM-2014-008-x}.
+\bibitem{Fi} A.~Fialowski, \emph{On the classification of graded Lie algebras with two generators}, Moscow Univ. Math. Bull. \textbf{38} (1983), 76--79.
+\bibitem{FW} A.~Fialowski and F.~Wagemann, \emph{Cohomology and deformations of the infinite dimensional filiform Lie algebra $\mathfrak m_0$}, J. Algebra \textbf{318} (2007), 1002--1026. \href{https://arxiv.org/abs/math/0703383}{arXiv:math/0703383}.
+\bibitem{Lo} C.~L\"ofwall, \emph{Solvable infinite filiform Lie algebras}, J. Commut. Algebra \textbf{2} (2010), 429--436. \href{https://arxiv.org/abs/0911.4624}{arXiv:0911.4624}.
+\bibitem{Mi} D.~V.~Millionshchikov, \emph{The variety of Lie algebras of maximal class}, Proc. Steklov Inst. Math. \textbf{266} (2009), 177--194. \href{https://arxiv.org/pdf/0904.3181#page=16}{arXiv:0904.3181}.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/00IA}{Tag 00IA}.
+\bibitem{SZ} A.~Shalev and E.~I.~Zelmanov, \emph{Narrow Lie algebras: a coclass theory and a characterization of the Witt algebra}, J. Algebra \textbf{189} (1997), 294--331.
+\bibitem{Tv} M.~Tvalavadze, \emph{Lie algebras of maximal class with polynomial multiplication}, J. Lie Theory \textbf{26} (2016), 181--192.
+\end{thebibliography}
+\end{document}

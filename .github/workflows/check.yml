@@ -1,0 +1,34 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject escape hatches
+        run: |
+          if grep -rnE '\bsorry\b|^\s*axiom\b|native_decide|implemented_by|@\[extern' lean/Chain lean/Chain.lean; then
+            echo "escape hatch found"; exit 1; fi
+      - name: Build with the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+  certificates:
+    name: Plane certificates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy sympy mpmath
+      - run: python -B degree.py && python -B verify.py
+        working-directory: papers/planes/ancillary

@@ -1,0 +1,406 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.13in,headheight=14pt]{geometry}
+\usepackage{lmodern,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{154B62}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdfauthor={Johnny Paglino},pdftitle={Equal Morse counts in distinct components of regular positive three-forms on R7},pdfsubject={Calibrated geometry, 53C38}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\RR}{\mathbb R}\newcommand{\CC}{\mathbb C}\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Gro}{\widetilde{\operatorname{Gr}}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\title[Morse counts and critical heights]{Equal Morse counts in distinct components\\ of regular positive three-forms on $\RR^7$}
+\author{Johnny Paglino}
+\urladdr{https://github.com/paglijoh-code}
+\date{30 December 2026}
+\subjclass[2020]{53C38, 58K05, 14N10, 15A69}
+\keywords{three-form, octonions, Grassmannian, Morse index, critical plane, computer-assisted proof}
+\begin{document}
+\begin{abstract}
+A positive three-form on Euclidean $\RR^7$ defines a height function on oriented three-planes. Call the form regular when this function is Morse. We construct two rational regular forms with the same counts at every Morse index in different connected components of the regular locus. Each has thirteen critical planes when oriented to give positive height. The obstruction is an order relation. A simple critical plane of index at most seven and one of index at least nine cannot have equal positive height. One example has an inverted pair of this kind and the other has none. To certify completeness of the examples we compute a generic count of twenty-one complex critical planes off the Gram determinant divisor and isolate all twenty-one for each form by exact arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose we vary a three-form continuously while all its critical planes remain nondegenerate. Each critical plane can be followed locally, and its Morse index stays fixed. Can one recover the component just by counting the planes of each index? The two examples below answer this question by comparing an index-$7$ height with an index-$9$ height. The order of these heights survives every allowed deformation.
+
+Let $\omega\in\Lambda^3(\RR^7)^*$, where $\RR^7$ has its Euclidean metric. On the Grassmannian $\Gro(3,7)$ of oriented three-planes we have the function
+\[
+ f_\omega(W)=\omega(p_1,p_2,p_3),\qquad p_1,p_2,p_3\text{ an oriented orthonormal basis of }W .
+\]
+Here $\Gro(3,7)$ has dimension $3(7-3)=12$. A plane $W$ is \emph{critical} if it is a critical point of $f_\omega$, and \emph{simple} if in addition the Hessian, a quadratic form in $12$ variables, is nondegenerate. Moving one basis vector in a direction perpendicular to $W$ shows that
+\begin{equation}\label{closed}
+ W\text{ is critical}\iff\omega(x,y,z)=0\quad\text{for all }x,y\in W,\ z\perp W .
+\end{equation}
+Define a product on $\RR^7$ by $\ip{x\times y}z=\omega(x,y,z)$. Then \eqref{closed} says that $W$ is closed under this product.
+
+The \emph{octonionic form} is
+\begin{equation}\label{phi}
+ \varphi=e^{123}+e^{145}+e^{246}+e^{347}+e^{257}-e^{167}-e^{356}.
+\end{equation}
+Its product is the vector product of imaginary octonions, for a suitable labelling. (With the usual orientation conventions $\varphi$ induces the opposite of the standard orientation of $\RR^7$. This plays no role, since everything below is symmetric under $\omega\mapsto-\omega$.) We call $\omega$ \emph{positive} if $\omega=A^*\varphi$ for some $A\in\GL(7,\RR)$ with $\det A>0$. The positive forms are an open subset of the $35$-dimensional space of three-forms, since $\GL(7,\RR)$ has dimension $49$ and the stabilizer of $\varphi$ is $G_2$, of dimension $14$. We keep the metric fixed, so $\omega$ is in general not adapted to it.
+
+If $\omega$ is positive then $f_\omega$ has no critical value $0$ (Lemma \ref{positive}). Changing the orientation of $W$ changes the sign of $f_\omega(W)$. Thus each underlying critical plane gives two oriented critical points. Throughout, we count it once, using the orientation with $f_\omega(W)>0$. We call this value the \emph{height} $h(W)$, and the number of negative eigenvalues of the Hessian of $f_\omega$ at $W$, with this orientation, the \emph{index} $\ind W$. A positive form is \emph{regular} if all its critical planes are simple. It then has finitely many of them, and the \emph{profile} is the list of the numbers of planes of each index. By the implicit function theorem, the profile is constant on each connected component of the set $\mathcal R$ of regular positive forms. Our main result is that the converse fails.
+
+\begin{theorem}\label{main}
+There are two regular positive three-forms with rational coefficients that have the same profile and lie in different connected components of $\mathcal R$. Each has $13$ critical planes, and the numbers of planes of index $4,5,\dots,12$ are
+\[
+ 1,\ 0,\ 1,\ 3,\ 4,\ 2,\ 1,\ 0,\ 1 .
+\]
+\end{theorem}
+
+In the first example the largest height among indices at most $7$ is $53/50$, while the smallest height among indices at least $9$ is $1$. In the second these extrema are respectively below $0.951$ and above $0.960$. The following theorem explains why the order cannot reverse along a regular path.
+
+\begin{theorem}\label{notie}
+Let $\omega$ be a positive three-form and let $W,V$ be simple critical planes with $\ind W\le7$ and $\ind V\ge9$. Then $h(W)\ne h(V)$.
+\end{theorem}
+
+For general Morse functions, critical values can cross without degeneracy. Index $8$ cannot be included here (Remark \ref{eight}). Theorem \ref{notie} gives an invariant of components.
+
+\begin{corollary}\label{inv}
+For $\omega\in\mathcal R$ let $I(\omega)$ be the number of pairs $(W,V)$ of critical planes with $\ind W\le7$, $\ind V\ge9$ and $h(W)>h(V)$. Then $I$ is constant on each connected component of $\mathcal R$. The same is true if the two indices are prescribed.
+\end{corollary}
+
+For the two forms in Theorem \ref{main} we find $I=1$ and $I=0$. The first can be described by two explicit planes with an inversion. One has height $1$ and index $9$, the other height $53/50$ and index $7$ (Section \ref{sec:forms}). To compute the profiles, and to know that $I=0$ for the second form, one must know \emph{all} critical planes. This is done as follows.
+
+\begin{theorem}\label{count}
+For a three-form $\omega$ in a nonempty Zariski open subset of $\Lambda^3(\CC^7)^*$, there are exactly $21$ planes $W\in\Gr(3,\CC^7)$ on which the complex bilinear metric is nondegenerate and which satisfy \eqref{closed}.
+If for some $\omega$ there are $21$ such planes that are simple, then it has no further solution of \eqref{closed} with nondegenerate metric, even a nonsimple one.
+\end{theorem}
+
+We certify $21$ distinct simple complex solutions for each of the two forms, by exact integer arithmetic. Thirteen of them are real, and by Theorem \ref{count} there are no other real critical planes.
+
+\begin{remark}
+One may ask whether the two components become equal after orthogonal changes of coordinates. They do not. $SO(7)$ is connected, so it maps each component of $\mathcal R$ to itself. If $\det g=-1$, then $-g\in SO(7)$ and $g^*\omega=-(-g)^*\omega$ is in $-\mathcal R$, not in $\mathcal R$. So $O(7)$ acts on $\mathcal R\cup(-\mathcal R)$. The forms $\omega$ and $-\omega$ have the same critical planes up to orientation, with the same heights and indices. Thus the profile and $I$ extend to locally constant $O(7)$-invariant functions on $\mathcal R\cup(-\mathcal R)$. They descend to locally constant functions on the quotient, so the two examples remain separated there.
+\end{remark}
+
+\subsection*{Relation to earlier work}
+A face of the oriented Grassmannian is the set of global maximizers of a normalized form. Harvey and Morgan \cite[\S1.1, Theorem~6.2]{HM} classify such faces in dimension seven. A direct precedent for our computation occurs in their account of Dadok and Harvey's six-dimensional doubleton face \cite[\S3.1(12), p.~197]{HM}. The angle coefficients in \eqref{g} already appear there. We derive them from stationarity at a common positive height and use the inertia of both Hessians. This allows the common height to lie below the maximum. In particular the sign of $\delta$ in \eqref{g} must be considered in both directions.
+
+For the critical-plane condition \eqref{closed}, see Harvey and Lawson \cite[Appendix~A, Proposition~A.2]{HL} and especially Robles \cite[Proposition~3.5 and Corollary~3.7]{R}. The Euler-characteristic formula for the count in Theorem~\ref{count} is a case of the Euclidean distance degree formula of Aluffi and Harris \cite[Theorem~8.1]{AH}. We give the calculation for the particular bilinear metric used here. For a related use of critical-value order in spaces of Morse polynomials see Vassiliev \cite{V1,V2}.
+
+\section{Preliminaries}
+
+\begin{lemma}\label{positive}
+Let $\omega$ be positive. If $x,y$ are linearly independent then $\omega(x,y,\cdot)\ne0$. Hence every critical plane has nonzero $f_\omega$, and two different critical planes meet in a subspace of dimension at most one.
+\end{lemma}
+\begin{proof}
+For $\varphi$, a direct expansion gives $\norm{x\times y}^2=\norm x^2\norm y^2-\ip xy^2$, which is positive for independent $x,y$. The property $\omega(x,y,\cdot)\ne0$ is preserved by invertible linear substitutions. Let $W$ be critical and $x,y\in W$ independent. By \eqref{closed}, $x\times y$ is a nonzero vector in $W$. It is perpendicular to $x$ and $y$. So $\omega(x,y,x\times y)=\norm{x\times y}^2\ne0$ and $W=\langle x,y,x\times y\rangle$. This proves both statements.
+\end{proof}
+
+If $W$ is critical and oriented with height $h$, then \eqref{closed} says that
+\begin{equation}\label{cross}
+ \omega(x,p_2,p_3)=h\ip x{p_1}\quad\text{for all }x\in\RR^7
+\end{equation}
+for each oriented orthonormal basis $p_1,p_2,p_3$ of $W$.
+
+\begin{lemma}\label{hess}
+Let $W$ be critical with oriented orthonormal basis $p_1,p_2,p_3$ and height $h$. In the coordinates $(x_1,x_2,x_3)\in(W^\perp)^3$, which represent the plane spanned by the $p_i+x_i$, the Hessian is the quadratic form
+\[
+ H(x)=-h\sum_i\norm{x_i}^2+2\big(\omega(p_1,x_2,x_3)+\omega(p_2,x_3,x_1)+\omega(p_3,x_1,x_2)\big).
+\]
+\end{lemma}
+\begin{proof}
+The value of $f_\omega$ is $\omega(p_1+x_1,p_2+x_2,p_3+x_3)/\sqrt{\det(\delta_{ij}+\ip{x_i}{x_j})}$. The terms of degree one in the numerator vanish by \eqref{closed}, and the denominator is $1+\frac12\sum_i\norm{x_i}^2+O(\norm x^4)$. So $f_\omega=h+\frac12H(x)+O(\norm x^3)$.
+\end{proof}
+
+\begin{lemma}\label{lin}
+Let $H$ be a nondegenerate quadratic form in $12$ variables. If $H\le0$ on a subspace of dimension $8$, then $\ind H\ge8$. If $H\ge0$ on a subspace of dimension $4$, then $\ind H\le8$.
+\end{lemma}
+\begin{proof}
+A subspace on which $H\le0$ meets a maximal positive definite subspace, of dimension $12-\ind H$, only in $0$. So $8+12-\ind H\le12$. The second statement follows in the same way.
+\end{proof}
+
+\section{Equal heights}
+
+\begin{proof}[Proof of Theorem \textup{\ref{notie}}]
+Let $W\ne V$ be simple critical planes of the same height $h>0$. We show that either both indices are at least $8$ or both are at most $8$. By Lemma \ref{positive} there are two cases.
+
+\emph{Case 1. $W\cap V=0$.} By the singular value decomposition of the pairing between $W$ and $V$, there are oriented orthonormal bases $p_i$ of $W$ and $q_i$ of $V$ with $\ip{p_i}{q_j}=c_i\delta_{ij}$. Here the $c_i$ may be negative, since we have fixed the orientations. As $W\cap V=0$, we have $\abs{c_i}<1$. Put
+\[
+ s_i=\sqrt{1-c_i^2},\qquad r_i=(q_i-c_ip_i)/s_i .
+\]
+The vectors $r_1,r_2,r_3$ are orthonormal and perpendicular to $W$. In the following $(i,j,k)$ is a cyclic permutation of $(1,2,3)$. By \eqref{cross} for $V$, $\omega(p_a,q_j,q_k)=h\ip{p_a}{q_i}=hc_i\delta_{ai}$. Insert $q_j=c_jp_j+s_jr_j$ and $q_k=c_kp_k+s_kr_k$. The terms with two vectors in $W$ and one $r$ vanish by \eqref{closed}, so
+\[
+ hc_i\delta_{ai}=hc_jc_k\delta_{ai}+s_js_k\,\omega(p_a,r_j,r_k).
+\]
+Therefore $\omega(p_a,r_j,r_k)=hg_i\delta_{ai}$ with
+\begin{equation}\label{g}
+ g_i=\frac{c_i-c_jc_k}{s_js_k},\qquad 1-g_i^2=\frac{\delta}{s_j^2s_k^2},\qquad \delta=1-c_1^2-c_2^2-c_3^2+2c_1c_2c_3 .
+\end{equation}
+The second equation follows from $(1-c_j^2)(1-c_k^2)-(c_i-c_jc_k)^2=\delta$. These are the $a_i$ of \cite[\S3.1(12)]{HM} in the doubleton case, where the remaining coefficient is $\delta/(s_1s_2s_3)$. For the index comparison we need only that $\delta$ is independent of $i$ and unchanged on interchanging the two planes.
+
+Restrict the Hessian at $W$ to the vectors $x_i=\sum_ab_{ai}r_a$. By Lemma \ref{hess},
+\[
+ \tfrac1hH=-\sum_{a,i}b_{ai}^2+2\sum_{(i,j,k)}g_i\,(b_{jj}b_{kk}-b_{jk}b_{kj}),
+\]
+where the last sum is over the three cyclic permutations. On the $8$-dimensional subspace $b_{11}=0$ this is the orthogonal sum of four quadratic forms in two variables, in the pairs $(b_{23},b_{32})$, $(b_{31},b_{13})$, $(b_{12},b_{21})$ and $(b_{22},b_{33})$. Their eigenvalues are $-1\pm g_1$, $-1\pm g_2$, $-1\pm g_3$ and $-1\pm g_1$. If $\delta\ge0$ then $\abs{g_i}\le1$ for all $i$, so $H\le0$ on this subspace, and $\ind W\ge8$ by Lemma \ref{lin}. If $\delta<0$ then $\abs{g_i}>1$ for all $i$, so each of the four forms has a positive eigenvalue, and $\ind W\le8$. If we exchange $W$ and $V$, the $c_i$ and $\delta$ do not change. So the same alternative holds for $V$.
+
+\emph{Case 2. $W\cap V=\RR u$ with $\norm u=1$.} Let $J$ be the skew-symmetric operator on $u^\perp\cong\RR^6$ with $\ip{Jx}y=\omega(u,x,y)$. Write $W=\RR u\oplus A$ and $V=\RR u\oplus B$ with $A,B\subset u^\perp$ and $A\cap B=0$. By \eqref{cross}, $J$ maps $A$ to itself and acts there as $h$ times a rotation by a right angle. The same is true for $B$. So $J^2=-h^2$ on the four-dimensional space $A\oplus B$. Hence $J$ has the frequencies $h,h,\lambda$ for some $\lambda\ge0$, that is, $J^2$ has the eigenvalues $-h^2,-h^2,-\lambda^2$, each with multiplicity two.
+
+At $W$ choose $p_1=u$ and restrict the Hessian to the $8$-dimensional subspace $x_1=0$. By Lemma \ref{hess}, with $a=x_2$ and $b=x_3$, it is
+\[
+ -h(\norm a^2+\norm b^2)+2\ip{Ja}b,\qquad a,b\in W^\perp .
+\]
+The space $W^\perp$ is the orthogonal complement of $A$ in $u^\perp$. It is invariant under $J$, with frequencies $h$ and $\lambda$. On a plane where $J$ has frequency $\mu$, $Ja=\mu a'$ with $a'$ a rotation of $a$. So there the form has the eigenvalues $-h\pm\mu$, each twice. If $\lambda\le h$, all eigenvalues are at most $0$ and $\ind W\ge8$ by Lemma \ref{lin}. If $\lambda>h$, then $0,0,\lambda-h,\lambda-h$ are among the eigenvalues, and $\ind W\le8$. The same alternative holds for $V$, since $\lambda$ depends only on $u$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \textup{\ref{inv}}]
+Let $\omega_t$, $t\in[0,1]$, be a continuous path in $\mathcal R$, and fix $t_0$. The critical planes of $\omega_{t_0}$ are isolated, hence finite in number. By the implicit function theorem each of them continues to a unique critical plane of $\omega_t$ in a small neighborhood, for $t$ near $t_0$. Its height is continuous in $t$ and its index is constant. By compactness of $\Gro(3,7)$ there are no other critical planes with positive value for $t$ near $t_0$. Otherwise a subsequential limit of such planes outside the chosen neighborhoods would be a critical plane of $\omega_{t_0}$ with value at least $0$, hence positive by Lemma \ref{positive}, and different from the given ones. By Theorem \ref{notie} no difference $h(W)-h(V)$ with $\ind W\le7$, $\ind V\ge9$ changes its sign. So $I$ is locally constant along the path. As $\mathcal R$ is open, its connected components are path connected.
+\end{proof}
+
+\begin{remark}\label{eight}
+Theorem~\ref{notie} cannot be extended to index $8$ on either side. Only simplicity at the two specified planes is needed for this assertion. We make no assumption about the remaining planes in the next examples. Let
+\[
+ \omega=327\,e^{123}+327\,e^{145}+190\,e^{246}+199\,e^{347}-587\,e^{167}+438\,e^{257}-528\,e^{356}.
+\]
+This form is positive by Lemma \ref{fano} below. The planes $\langle e_1,e_2,e_3\rangle$ and $\langle e_1,e_4,e_5\rangle$ are simple critical planes of height $327$, with indices $7$ and $8$. If the seven coefficients are replaced by $902$, $902$, $843$, $471$, $-708$, $415$, $-974$, in the same order, the same two planes are simple critical planes of height $902$, with indices $9$ and $8$. These are computations with rational $12\times12$ matrices, which are included in the ancillary files.
+\end{remark}
+
+\section{Twenty-one complex planes}
+
+In this section we prove Theorem \ref{count}. Let $Y=\Gr(3,\CC^7)$, of dimension $12$, and use the complex bilinear extension of the metric. For a plane $W$ with basis $w_1,w_2,w_3$ let $q$ be the determinant of the matrix $\ip{w_i}{w_j}$, and $\ell=\omega(w_1,w_2,w_3)$. In the Pl\"ucker embedding, $q$ is a quadratic form (the sum of the squares of the Pl\"ucker coordinates) and $\ell$ is a linear form. Let $Q$ and $\mathcal H$ be the divisors $q=0$ and $\ell=0$ on $Y$. We have to count the solutions of \eqref{closed} in $Y\setminus Q$. For a solution $W\in Y\setminus Q$, \emph{simple} means that $W$ is a simple zero of the section
+\begin{equation}\label{section}
+ \sigma_\omega(W)=\omega|_{\Lambda^2W\otimes W^\perp}
+\end{equation}
+of a vector bundle of rank $12$ on $Y\setminus Q$. To relate the section to critical points, take a complex orthonormal basis of $W$ and use graph variations $p_i+t x_i$ with $x_i\in W^\perp$. At $t=0$ the Gram matrix has zero derivative, while the derivative of $\ell$ is
+\[
+ \omega(x_1,p_2,p_3)+\omega(p_1,x_2,p_3)+\omega(p_1,p_2,x_3).
+\]
+This identifies $\sigma_\omega$ with the differential of the local function $\ell/\sqrt q$ in an orthonormal frame, up to the choice of sign. At a zero the linearization therefore represents its Hessian. Where $\ell\ne0$, passage to $\ell^2/q$ multiplies this Hessian at a critical point by a nonzero scalar.
+
+\subsection*{The incidence variety}
+Let $\mathcal Z=\{(W,\omega):W\in Y\setminus Q,\ \sigma_\omega(W)=0\}$. For fixed $W$ this is given by $12$ independent linear conditions on $\omega$. So $\mathcal Z$ is a vector bundle over $Y\setminus Q$, and it is smooth and irreducible, of dimension $12+35-12=35$. If the projection to forms is dominant, generic smoothness and the dimension count give a finite reduced general fiber. Otherwise the general fiber is empty. The positive count below will establish dominance. The condition $\ell(W)=0$ is independent of the other twelve. So for general $\omega$ no solution lies on $\mathcal H$.
+
+\begin{proof}[Proof of the second part of Theorem \textup{\ref{count}}, assuming the first]
+Let $U$ be a nonempty Zariski open set of forms with exactly $21$ solutions. Suppose that $\omega_0$ has $21$ simple solutions and one more solution $W_0\in Y\setminus Q$, possibly nonsimple. Choose disjoint neighborhoods of these $22$ planes. By the implicit function theorem the $21$ simple solutions persist, in their neighborhoods, for all $\omega$ near $\omega_0$. The inverse image of $U$ in the irreducible variety $\mathcal Z$ is Zariski open, and it is not empty since $21>0$. So it is dense in the usual topology. Hence there are points $(W,\omega)\in\mathcal Z$ with $\omega\in U$ arbitrarily close to $(W_0,\omega_0)$. Such an $\omega$ has at least $22$ solutions, a contradiction.
+\end{proof}
+
+\subsection*{Reduction to an Euler characteristic}
+Let $\omega$ be general. On $Y\setminus(Q\cup \mathcal H)$ consider the differential form
+\[
+ \alpha=d\log(\ell^2/q).
+\]
+It is well defined, because $\ell^2/q$ is homogeneous of degree zero. Its zeros are the solutions of \eqref{closed} in $Y\setminus Q$, and all of them are simple.
+
+\begin{lemma}\label{euler}
+For general $\omega$ the number of solutions is $\chi_c(Y\setminus(Q\cup \mathcal H))$, where $\chi_c$ is the Euler characteristic with compact supports.
+\end{lemma}
+\begin{proof}
+We first resolve the singularities of $Q$. Let $W_0\in Q$, and let $j\geq1$ be the dimension of the radical of the metric on $W_0$. Near $W_0$ we can split off a nondegenerate block of size $3-j$ from the Gram matrix. The remaining Schur complement $S$ is a symmetric $j\times j$ matrix of functions, and $q$ is a unit times $\det S$. We claim that the entries of $S$ are part of a system of local coordinates. Choose a basis whose first $j$ vectors $v_1,\dots,v_j$ span the radical. At $W_0$ the differential of $S_{ik}$ is $\ip{v_i}{\dot v_k}+\ip{v_k}{\dot v_i}$. The $v_i$ define independent linear forms on $\CC^7/W_0$, because the metric is nondegenerate on $\CC^7$ and the $v_i$ are orthogonal to $W_0$. So the differentials take all symmetric values, which proves the claim. The dimension of the radical at a nearby plane is the corank of $S$.
+
+Now blow up the locus where the radical has dimension three, and then the proper transform of the locus where it has dimension at least two.
+\begin{itemize}
+\item If $j=3$, the first center is $S=0$. After a constant change of basis we are in a chart $S=tM$ with $M_{11}=1$, since a nonzero symmetric matrix has a nonzero value. The Schur complement of the entry $M_{11}$ is a symmetric $2\times2$ matrix $N$ of independent coordinates, and $q$ is a unit times $t^3\det N$. The second center is $N=0$.
+\item If $j=2$, take $N=S$. In both cases, after the blowup of $N=0$ we have $N=uL$ with $L_{11}=1$, and $\det N=u^2v$ with $v=L_{22}-L_{12}^2$. The functions $u$, $v$ and, for $j=3$, $t$ are part of a system of coordinates.
+\item If $j=1$, then $Q$ is smooth at $W_0$.
+\end{itemize}
+So both centers are smooth, and we get a smooth projective variety $\pi:M_0\to Y$ on which $\pi^{-1}(Q)$ is a divisor with simple normal crossings, up to multiplicities. The pullbacks of hyperplane sections form a system without base points. By Bertini's theorem, applied to $M_0$ and to all intersections of components of $\pi^{-1}(Q)$, for general $\omega$ the pullback of $\mathcal H$ is smooth and transverse to all of these. Let $D=\bigcup D_i$ be the union of $\pi^{-1}(\mathcal H)$ and $\pi^{-1}(Q)$. This is a divisor with simple normal crossings, and $M_0\setminus D=Y\setminus(Q\cup \mathcal H)$.
+
+The form $\pi^*\alpha$ is a section of $\Omega^1_{M_0}(\log D)$. At a point of $D$ with local equations $z_i=0$ for the components through it, the coefficient of $dz_i/z_i$ is the order of $\ell^2/q$ along $D_i$. This is $2$ for $\pi^{-1}(\mathcal H)$ and negative for the components of $\pi^{-1}(Q)$. So $\pi^*\alpha$ has no zeros on $D$. Its zeros in $M_0\setminus D$ are simple, and their number is the top Chern number $c_{12}(\Omega^1_{M_0}(\log D))$. As $12$ is even, this is $c_{12}$ of the dual bundle $T_{M_0}(-\log D)$. That bundle is the kernel of the surjection $T_{M_0}\to\bigoplus_i\mathcal O_{D_i}(D_i)$. So, with $d_i=[D_i]$,
+\[
+ c(T_{M_0}(-\log D))=c(T_{M_0})\prod_i(1+d_i)^{-1}=c(T_{M_0})\prod_i\Big(1-\frac{d_i}{1+d_i}\Big).
+\]
+For each set $I$ of components let $D_I=\bigcap_{i\in I}D_i$, with $D_\varnothing=M_0$. Adjunction and Gauss--Bonnet give
+\[
+ \int_{M_0} c(T_{M_0})\prod_{i\in I}\frac{d_i}{1+d_i}=\chi(D_I).
+\]
+Expansion of the product now gives the number of zeros by inclusion--exclusion,
+\[
+ \int_{M_0} c_{12}\big(T_{M_0}(-\log D)\big)
+ =\sum_I(-1)^{\abs I}\chi(D_I)=\chi_c(M_0\setminus D).\qedhere
+\]
+\end{proof}
+
+\subsection*{Computation}
+For $0\le r\le3$ let $F_r$ be the variety of flags $S\subseteq W\subset\CC^7$ with $\dim S=r$ and $\dim W=3$, and let
+\[
+ Z_r=\{(S,W)\in F_r:\ S\perp W\}.
+\]
+Let $\mathcal H_r\subset Z_r$ be the inverse image of $\mathcal H$. If the radical of $W$ has dimension $j$, the fiber of $Z_r\to Y$ over $W$ is $\Gr(r,\CC^j)$, with Euler characteristic $\binom jr$. Since $\sum_r(-1)^r\binom jr$ is $1$ for $j=0$ and $0$ for $j>0$,
+\begin{equation}\label{alt}
+ \chi_c(Y\setminus(Q\cup \mathcal H))=\sum_{r=0}^3(-1)^r\chi_c(Z_r\setminus \mathcal H_r).
+\end{equation}
+
+$Z_r$ is the zero locus of a section of the bundle $E_r=\operatorname{Sym}^2W^*/\operatorname{Sym}^2(W/S)^*$ on $F_r$, given by the metric. To check transversality, let $s_i$ be a basis of $S$ and $w_m$ representatives of a basis of $W/S$. The derivatives of $\ip{s_i}{s_k}$ and $\ip{s_i}{w_m}$ are $\ip{s_i}{\dot s_k}+\ip{s_k}{\dot s_i}$ and $\ip{s_i}{\dot w_m}+\ip{\dot s_i}{w_m}$. The $s_i$ are independent and orthogonal to $W$, so $\dot s_k$ and then $\dot w_m\in\CC^7/W$ can be chosen to give any values. So $Z_r$ is smooth, and for general $\omega$ so is $\mathcal H_r$, by Bertini's theorem. With $\eta=c_1(\det W^*)$ we obtain
+\begin{equation}\label{int}
+ \chi_c(Z_r\setminus \mathcal H_r)=\chi(Z_r)-\chi(\mathcal H_r)=\int_{F_r}\frac{c(T_{F_r})\,c_{\mathrm{top}}(E_r)}{c(E_r)\,(1+\eta)} .
+\end{equation}
+
+To evaluate this, pull back to the variety $F=\operatorname{Fl}(1,2,3;\CC^7)$ of flags $W_1\subset W_2\subset W_3=W$, with $W_r=S$, and let $x_i=c_1((W_i/W_{i-1})^*)$.
+\begin{itemize}
+\item The map $F\to F_r$ is a bundle whose fibers are the products of the complete flag varieties of $S$ and of $W/S$. The monomial $m_r=\prod_{i\le r}x_i^{r-i}\prod_{i>r}x_i^{3-i}$ has integral $1$ over the fibers. So the integral of a class over $F_r$ is the integral of its pullback times $m_r$ over $F$.
+\item The Chern roots of $E_r$ are $x_i+x_j$ with $1\le i\le r$ and $i\le j\le3$, and $\eta=x_1+x_2+x_3$.
+\item In $K$-theory $T_{F_r}=W^*\otimes(\CC^7-W)+S^*\otimes(W/S)$. So
+\[
+ c(T_{F_r})=\prod_i(1+x_i)^7\prod_{(i,j)}(1+x_i-x_j)^{-1},
+\]
+where $(i,j)$ runs over the pairs with $i\neq j$ that do not satisfy $i\le r<j$.
+\item For a polynomial $g$,
+\begin{equation}\label{coef}
+ \int_Fg(x_1,x_2,x_3)=[x_1^6x_2^6x_3^6]\ g(x)\prod_{i<j}(x_j-x_i).
+\end{equation}
+Indeed, choosing a line in $\CC^7/W_{k-1}$ at each step $k$ presents $F$ as a tower of projective bundles. The pushforward of $x_k^{7-k+d}$ is the degree $d$ part of $c(\CC^7/W_{k-1})^{-1}=c(W_{k-1})=\prod_{i<k}(1-x_i)$. This is the coefficient of $x_k^6$ in $x_k^{7-k+d}\prod_{i<k}(x_k-x_i)$.
+\end{itemize}
+The coefficients are found by a short computation with truncated polynomials (\texttt{degree.py} in the ancillary files). The result is
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$r$&0&1&2&3\\
+\midrule
+$\chi(Z_r)$&35&60&36&8\\
+$\chi_c(Z_r\setminus \mathcal H_r)$&5&$-12$&12&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row is computed in the same way, without the factor $(1+\eta)^{-1}$, and serves as a check since $35=\binom73$, and $8$ is the Euler characteristic of the variety of isotropic three-planes in $\CC^7$. By \eqref{alt} and Lemma \ref{euler}, the number of solutions for general $\omega$ is
+\[
+ 5+12+12-8=21 .
+\]
+This completes the proof of Theorem \ref{count}.\qed
+
+\section{Two forms}\label{sec:forms}
+
+\subsection*{The first form}
+We construct a form with two given critical planes of heights $1$ and $k$, by reversing the computation in Case 1 above. At $k=1$ the coefficients on the first six axes specialize to the angle formulas of \cite[\S3.1(12)]{HM}. Here $k$ is free and the matrix $B$ supplies the terms involving the seventh axis. Let $p_1,p_2,p_3,r_1,r_2,r_3,n$ be the standard basis $e_1,\dots,e_7$ of $\RR^7$. Let
+\[
+ t=\Big(\frac5{18},\frac4{13},\frac7{11}\Big),\quad c_i=\frac{1-t_i^2}{1+t_i^2},\quad s_i=\frac{2t_i}{1+t_i^2},\quad k=\frac{53}{50},\quad
+ B=\frac1{100}\begin{pmatrix}-52&-14&10\\18&-57&29\\-18&-15&424\end{pmatrix}.
+\]
+Define $\omega_1$ by the following entries, taking $(i,j,l)$ cyclic in $(1,2,3)$ whenever all three indices occur.
+\begin{align*}
+ &\omega_1(p_1,p_2,p_3)=1,\qquad \omega_1(p_i,r_j,r_l)=\frac{kc_i-c_jc_l}{s_js_l},\\
+ &\omega_1(r_1,r_2,r_3)=\frac{k(1-c_1^2-c_2^2-c_3^2)+2c_1c_2c_3}{s_1s_2s_3},\\
+ &\omega_1(n,p_i,r_j)=\frac{B_{ij}}{s_j}\ \ (\text{all }i,j),\qquad \omega_1(n,r_i,r_j)=\frac{c_jB_{ji}-c_iB_{ij}}{s_is_j}\ \ (i\ne j).
+\end{align*}
+All values not determined by these and by antisymmetry are zero. Let $W=\langle p_1,p_2,p_3\rangle$ and $V=\langle q_1,q_2,q_3\rangle$ with $q_i=c_ip_i+s_ir_i$. Then $W$ is critical of height $1$. The plane $V$ is critical of height $k$. For example,
+\[
+ \omega_1(n,q_i,q_j)=c_is_j\frac{B_{ij}}{s_j}-c_js_i\frac{B_{ji}}{s_i}+s_is_j\,\omega_1(n,r_i,r_j)=0,
+\]
+and $\omega_1(p_a,q_j,q_l)=c_jc_l\delta_{ai}+(kc_i-c_jc_l)\delta_{ai}=k\ip{p_a}{q_i}$, and by expansion $\omega_1(q_1,q_2,q_3)=k$. The other conditions follow from these, since $p_1,p_2,p_3,q_1,q_2,q_3,n$ is a basis of $\RR^7$. For a direct check of the indices, use $(r_1,r_2,r_3,n)$ as the normal frame at $W$ and $(-s_i p_i+c_i r_i)_{i=1}^3$ together with $n$ at $V$. Substitution in Lemma~\ref{hess} gives rational symmetric matrices with respectively $9$ and $7$ negative eigenvalues. The routine \texttt{witness} below checks the contractions and both inertias exactly. So $\omega_1$ has an inversion.
+
+\subsection*{The second form}
+The form $\omega_2$ is
+\begin{align*}
+ 1000\,\omega_2={}&1087\,e^{123}+e^{126}+e^{137}+952\,e^{145}+5\,e^{147}+2\,e^{156}-913\,e^{167}\\
+ &+950\,e^{246}+799\,e^{257}+e^{345}+943\,e^{347}-1136\,e^{356}-2\,e^{367}+3\,e^{467}.
+\end{align*}
+
+\begin{lemma}\label{fano}
+Let $u_1,\dots,u_7$ be a basis of $\RR^7$ with positive determinant. Suppose that $\omega(u_i,u_j,u_k)$ is positive for
+\[
+ (i,j,k)=(1,2,3),(1,4,5),(2,4,6),(3,4,7),(2,5,7),(1,7,6),(3,6,5),
+\]
+and zero for all other triples $i<j<k$, up to order. Then $\omega$ is positive.
+\end{lemma}
+\begin{proof}
+We look for $a_i>0$ such that $\omega(u_i,u_j,u_k)=a_ia_ja_k$ for the seven triples. Taking logarithms, we get a linear system whose matrix $L$ is the incidence matrix of the seven lines and seven points of the Fano plane. Each point is on three lines and any two points are on one line. So $L^TL=2I+J$, where $J$ is the matrix of ones, and $L$ is invertible. With these $a_i$, $\omega=A^*\varphi$ for the linear map $A$ with $Au_i=a_ie_i$, which has positive determinant.
+\end{proof}
+
+\begin{proposition}\label{cert}
+The forms $\omega_1,\omega_2$ are positive and regular. Each has exactly $13$ critical planes. Their indices and heights are as follows, with heights rounded to six decimals.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+index&$\omega_1$&$\omega_2$\\
+\midrule
+$4$&0.381767&0.799000\\
+$6$&0.782260&0.903511\\
+$7$&0.881214,\ 0.988980,\ 1.060000&0.914121,\ 0.949848,\ 0.950016\\
+$8$&0.997866,\ 0.999297,\ 1.060160,\ 1.060934&0.914134,\ 0.943255,\ 0.950068,\ 0.952159\\
+$9$&1.000000,\ 1.063733&0.960080,\ 0.960080\\
+$10$&1.735909&1.087003\\
+$12$&4.772839&1.136003\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $I(\omega_1)=1$ and $I(\omega_2)=0$.
+\end{proposition}
+
+Together with Corollary \ref{inv}, this proves Theorem \ref{main}. In the table for $\omega_1$ the only inversion is the pair $W,V$ constructed above, with heights $1$ and $1.06$. For $\omega_2$ all planes of index at most $7$ have heights below $0.951$ and all planes of index at least $9$ have heights above $0.960$. The two index-$9$ heights for $\omega_2$ are exactly equal. The rotation $\mathrm{diag}(-1,1,-1,-1,1,-1,1)$ preserves $\omega_2$ and the metric, so it permutes these two planes. On both planes the Pl\"ucker ratio $m_{246}/m_{146}$ is defined and nonzero, as certified in Section~\ref{sec:cert}. The rotation negates the ratio. It therefore fixes neither plane and must exchange them.
+
+\section{Certificates}\label{sec:cert}
+
+We describe the exact computation that proves Proposition \ref{cert}. It is carried out by \texttt{verify.py} in the ancillary files. The input consists of approximate solutions, which were found by Newton's method. Floating-point arithmetic proposes centers and inverses only. The subsequent tests use integers and Gaussian integers. For a complex number $z$ the code uses $s(z)=|\Re z|+|\Im z|$. Since $|z|\le s(z)\le2|z|$, an upper bound on $s$ works for the modulus and $s(z)>2^{-40}$ implies $|z|>2^{-41}$. The routine \texttt{witness} separately evaluates Lemma~\ref{hess} at the two rational frames from Section~\ref{sec:forms}.
+
+\subsection*{Positivity} For each form the file \texttt{frames.txt} contains a basis $u_1,\dots,u_7$ with integer coordinates that satisfies the conditions of Lemma \ref{fano}. The program checks this exactly.
+
+\subsection*{Equations} Fix three of the seven coordinates, the \emph{pivots}. Planes $W$ that project isomorphically to these coordinates are the row spaces of $3\times7$ matrices with an identity block in the pivot columns and $12$ variables $z$ in the others. Let $m(z)$ be the vector of the $35$ maximal minors, $w$ the vector of coefficients of the form, and
+\[
+ N=w^Tm,\qquad G=m^Tm,\qquad F=2G\,\nabla N-N\,\nabla G,\qquad J=DF .
+\]
+By the Cauchy--Binet formula $G$ is the Gram determinant. We have $\nabla(N^2/G)=(N/G^2)F$. So where $NG\ne0$ the solutions of \eqref{closed} are the zeros of $F$, and simple solutions correspond to invertible $J$. At a zero of $F$ the Hessian of $N^2/G$ is $G^{-2}\mathcal B$ with the symmetric matrix
+\[
+ \mathcal B=2NG\,\nabla^2N-N^2\,\nabla^2G+2G\,\nabla N\,(\nabla N)^T .
+\]
+At a real solution $N^2/G=h^2$, and the Hessian of $h^2$ is $2h$ times the Hessian of $h$. So the index is the number of negative eigenvalues of $\mathcal B$.
+
+\subsection*{Existence and simplicity} Use the maximum norm for vectors and the maximal absolute row sum for matrices. Let $z_0$ be an approximate solution with coordinates in $2^{-230}\ZZ[i]$, and let $K$ be an approximate inverse of $J(z_0)$ with entries in $2^{-80}\ZZ[i]$. Put $\rho=2^{-128}$. The program checks by integer arithmetic that every coordinate of $z_0$ has absolute value at most $\sqrt{3/2}$, that all coefficients of the form have absolute value at most $5$, and that
+\begin{equation}\label{checks}
+ \norm K<2^{48},\qquad\norm{I-KJ(z_0)}<\tfrac14,\qquad\norm{F(z_0)}<2^{-180}.
+\end{equation}
+On the box $\norm{z-z_0}\le\rho$ all coordinates have absolute value less than $2$. If a polynomial has degree at most $d$ and the sum of the absolute values of its coefficients is $A$, then on the box its first partial derivatives are at most $d2^{d-1}A$ and its second ones at most $d(d-1)2^{d-2}A$. For $N$ and $G$ these sums are at most $1050=35\cdot6\cdot5$ and $1260=35\cdot36$. Writing $A_N=1050$ and $A_G=1260$, the corresponding bounds for entries of $F$ and $\mathcal B$ are
+\[
+ (2\cdot3+6)A_N A_G<2^{24},\qquad
+ (2\cdot6+30+2\cdot 3^2)A_N^2 A_G<2^{37}.
+\]
+The degrees are at most $8$ and $10$, respectively. For the row-sum Lipschitz bounds there is a factor of $12$ for the directional derivative and another $12$ for summing each row. Thus a common Lipschitz constant for $J$ and $\mathcal B$ is $2^{60}$, since
+\[
+ 12^2\max\{8\cdot7\cdot2^6\cdot2^{24},\ 10\cdot2^9\cdot2^{37}\}<2^{60}.
+\]
+
+The map $\Phi(z)=z-KF(z)$ therefore satisfies $\norm{D\Phi}\le\frac14+2^{48}2^{60}\rho<\frac12$ on the box, and $\norm{\Phi(z_0)-z_0}<2^{-132}$. So $\Phi$ maps the box to itself and has a unique fixed point $z_*$ in it. As $\norm{I-KJ}<\frac12$ on the box, $K$ and $J$ are invertible there. So the fixed points of $\Phi$ in the box are the zeros of $F$, and $z_*$ is a simple zero of $F$, and the only one in the box. The program also checks that $\abs N$ and $\abs G$ at $z_0$ exceed $2^{-41}$. On the box they change by less than $2^{-106}$. So $NG\ne0$ at $z_*$.
+
+\subsection*{Real and nonreal solutions} If $z_0$ is real, the box is invariant under complex conjugation. As $F$ has real coefficients, $\bar z_*$ is also a zero of $F$ in the box, so $\bar z_*=z_*$ and $z_*$ is real. In the other cases the program checks that some coordinate of $z_0$ has imaginary part larger than $2^{-40}$ in absolute value. Then $z_*$ is not real, and $W$ is not a real plane, since the pivots are real coordinates.
+
+\subsection*{Distinct solutions} For two solutions, possibly with different pivots, the program finds two indices $\alpha,\beta$ for which $m_\alpha m'_\beta-m_\beta m'_\alpha$ has absolute value at least $2^{-41}$ at the two centers. The minors have absolute value at most $48$ and change by less than $2^{-106}$ on the boxes. So this expression is not zero at the true solutions, and the two planes are different.
+
+In this way $21$ distinct simple solutions are certified for each form, of which $13$ are real. By Theorem~\ref{count} there are no others off $Q$. Every real plane is off $Q$, proving regularity.
+
+For the two index-$9$ planes of $\omega_2$, the pivot columns in one-based notation are $(1,4,6)$. We have $m_{146}=1$ throughout the chart. The integer test $10|m_{246}(z_0)|>7$ at each center and the preceding error estimate prove the nonvanishing needed for the symmetry argument.
+
+\subsection*{Indices and heights} Let $z_0$ be real. Round the entries of $\mathcal B(z_0)$ down to multiples of $2^{-80}$, which gives a symmetric matrix $\mathcal A$. Then $\norm{\mathcal B(z_*)-\mathcal A}\le2^{60}\rho+12\cdot2^{-80}<2^{-56}$. The program checks that $\mathcal A-2^{-56}I$ and $\mathcal A+2^{-56}I$ are nonsingular with the same number of negative eigenvalues, by the signs of the leading principal minors. For real symmetric matrices the spectral norm is bounded by the maximum absolute row sum. Thus $\mathcal B(z_*)$ lies between the two comparison matrices in quadratic-form order and has the same inertia. On the real box $G\ge1$, because one of the minors is $1$, and $\abs N<2^{14}$. So $N^2/G$ changes by less than $2^{-76}$. For all pairs of planes with indices at most $7$ and at least $9$ the squared heights at the centers differ by more than $2^{-35}$. So their order is certain.
+
+Finally, write $u=N(z_0)^2/G(z_0)$. For every printed height $r/10^6$, the program checks
+\[
+ \left(\frac{2r-1}{2\cdot10^6}\right)^2+2^{-76}
+ <u<
+ \left(\frac{2r+1}{2\cdot10^6}\right)^2-2^{-76}.
+\]
+Both endpoints before squaring are positive. Thus the enclosure of the true squared height certifies the displayed rounding. This proves Proposition~\ref{cert}.\qed
+
+\begin{remark}
+We do not know whether the profile together with all comparisons protected by Theorem \ref{notie} determines the component.
+\end{remark}
+
+\section*{Acknowledgements and use of AI}
+The theorems, the two forms and the certificates were found by OpenAI Codex. Claude (Anthropic) checked the arguments and wrote the first text. OpenAI Codex then revised the paper and extended the exact checks for the rational planes, the symmetry and the height table. Claude checked the revision and reran the certificates, which are also at \url{https://github.com/paglijoh-code/gap-algebras-three-forms}. Both systems worked under the author's direction and were used to search the literature. The proofs have been reviewed only by AI systems, and they are not formalized.
+
+\begin{thebibliography}{9}
+\bibitem{AH} P.~Aluffi and C.~Harris, \emph{The Euclidean distance degree of smooth complex projective varieties}, Algebra Number Theory \textbf{12} (2018), 2005--2032. \href{https://arxiv.org/abs/1708.00024}{arXiv:1708.00024}.
+\bibitem{HL} F.~R.~Harvey and H.~B.~Lawson, Jr., \emph{An introduction to potential theory in calibrated geometry}, Amer. J. Math. \textbf{131} (2009), 893--944. \href{https://arxiv.org/abs/0710.3920}{arXiv:0710.3920}.
+\bibitem{HM} R.~Harvey and F.~Morgan, \emph{The faces of the Grassmannian of three-planes in $\RR^7$ (Calibrated geometries on $\RR^7$)}, Invent. Math. \textbf{83} (1986), 191--228. \href{https://doi.org/10.1007/BF01388960}{doi:10.1007/BF01388960}.
+\bibitem{R} C.~Robles, \emph{Parallel calibrations and minimal submanifolds}. \href{https://arxiv.org/abs/0808.2158}{arXiv:0808.2158}.
+\bibitem{V1} V.~A.~Vassiliev, \emph{Isotopy classification of Morse polynomials of degree four on $\RR^2$}. \href{https://arxiv.org/abs/2311.11113}{arXiv:2311.11113}.
+\bibitem{V2} V.~A.~Vassiliev, \emph{Isotopy classification of Morse polynomials of degree three on $\RR^3$}. \href{https://arxiv.org/abs/2404.17891}{arXiv:2404.17891}.
+\end{thebibliography}
+\end{document}
