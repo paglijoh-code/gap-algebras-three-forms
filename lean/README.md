@@ -1,8 +1,8 @@
-# Lean proofs of the graded chain theorem and the action theorem
+# Lean proofs of the graded chain theorem, the action theorem and the height comparison
 
-`Chain` is a complete proof of both theorems in the introduction of [the chain paper](../papers/chain/main.pdf). `Action` is a complete proof of the main theorem, the corollary and the finite-support lemma of [the actions paper](../papers/actions/main.pdf). They have no `sorry` and use only the axioms `propext`, `Classical.choice` and `Quot.sound`, as recorded in `Chain/Axioms.lean` and `Action/Axioms.lean`. They need Lean v4.36.0 and Mathlib v4.36.0.
+`Chain` is a complete proof of both theorems in the introduction of [the chain paper](../papers/chain/main.pdf). `Action` is a complete proof of the main theorem, the corollary and the finite-support lemma of [the actions paper](../papers/actions/main.pdf). `Planes` proves one theorem of [the planes paper](../papers/planes/main.pdf), Theorem 1.2. They have no `sorry` and use only the axioms `propext`, `Classical.choice` and `Quot.sound`, as recorded in `Chain/Axioms.lean`, `Action/Axioms.lean` and `Planes/Axioms.lean`. They need Lean v4.36.0 and Mathlib v4.36.0.
 
-Here `K` is a field of characteristic zero and `q ≥ 2`. A *gap algebra* (`IsGap`) is a graded Lie algebra with a basis vector in each degree `1, q, q+1, …` and `[e_1, e_i] = e_{i+1}`.
+In `Chain` and `Action`, `K` is a field of characteristic zero and `q ≥ 2`. A *gap algebra* (`IsGap`) is a graded Lie algebra with a basis vector in each degree `1, q, q+1, …` and `[e_1, e_i] = e_{i+1}`.
 
 ## The chain theorem
 
@@ -29,7 +29,23 @@ The paper's `X_n(a, λ)` is `X q (n + a) λ`. The lists are `CommutingForm`, `Sh
 spaces of functions. Not formalized: Lemma 2.1 on ℤ, the comparison with tensor density modules
 and the remarks on earlier work.
 
-The planes paper is not formalized.
+
+## Heights of critical planes (`Planes`)
+
+This is Theorem 1.2 of [the planes paper](../papers/planes/main.pdf), for a three-form `ω` on `ℝ⁷`.
+An oriented plane is an orthonormal frame `p : Fin 3 → ℝ⁷`.
+
+| Theorem | Module | Content |
+|---|---|---|
+| `notie` | `Main` | Theorem 1.2. For positive `ω`, a simple critical plane of index at most 7 and one of index at least 9 have different positive heights |
+| `index_of_equal_height` | `Main` | For any `ω`: at equal positive height, both indices are at least 8 or both are at most 8 |
+| `critical_iff` | `Hessian` | Critical planes are the planes closed under the product |
+| `hessian` | `Hessian` | Lemma 2.2: the second derivative of the height is the quadratic form `hess` |
+| `exists_ne_zero`, `height_ne_zero` | `Positive` | Lemma 2.1, first two statements |
+| `hess_equivalent` | `Frames` | The Hessian does not depend on the frame |
+
+`index` is Mathlib's `sigNeg` of `hess`, the largest dimension of a negative definite subspace.
+Not formalized: Theorem 1.1 (the two examples), Corollary 1.3 and Theorem 1.4 (the 21 planes).
 
 ## Building
 

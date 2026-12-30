@@ -1,5 +1,5 @@
 name = "chain"
-defaultTargets = ["Chain", "Action"]
+defaultTargets = ["Chain", "Action", "Planes"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "Chain"
 
 [[lean_lib]]
 name = "Action"
+
+[[lean_lib]]
+name = "Planes"

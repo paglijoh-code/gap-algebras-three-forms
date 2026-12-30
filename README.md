@@ -1,12 +1,12 @@
 # Gap algebras and positive three-forms
 
-Three papers by Johnny Paglino, with Lean proofs for the first two and exact computer certificates for the third.
+Three papers by Johnny Paglino, with complete Lean proofs of the main theorems of the first two. In the third, one theorem has a Lean proof and the two examples have exact computer certificates.
 
 | Paper | Main result | Checks included |
 |---|---|---|
 | [Graded Lie algebras of maximal class with a gap](papers/chain/main.pdf) | For every q ≥ 2, in characteristic zero, there are exactly three graded Lie algebras with one basis vector in each degree 1, q, q+1, … and [e₁, eᵢ] = eᵢ₊₁ | Complete [Lean 4 proof](lean/README.md) |
 | [Unit-shift modules for graded Lie algebras of maximal class with a gap](papers/actions/main.pdf) | All modules over these three algebras with a one-dimensional component in every nonnegative degree and a unit shift | Complete [Lean 4 proof](lean/README.md) of the main theorem and its corollary |
-| [Equal Morse counts in distinct components of regular positive three-forms on R⁷](papers/planes/main.pdf) | Two regular positive three-forms with the same number of critical planes of every index that lie in different components | [Exact certificates](papers/planes/ancillary/README.md) for the two examples |
+| [Equal Morse counts in distinct components of regular positive three-forms on R⁷](papers/planes/main.pdf) | Two regular positive three-forms with the same number of critical planes of every index that lie in different components | [Exact certificates](papers/planes/ancillary/README.md) for the two examples, [Lean 4 proof](lean/README.md) of Theorem 1.2 only |
 
 The TeX source is next to each PDF.
 

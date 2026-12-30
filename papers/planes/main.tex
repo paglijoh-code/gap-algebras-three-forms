@@ -98,6 +98,9 @@ A face of the oriented Grassmannian is the set of global maximizers of a normali
 
 For the critical-plane condition \eqref{closed}, see Harvey and Lawson \cite[Appendix~A, Proposition~A.2]{HL} and especially Robles \cite[Proposition~3.5 and Corollary~3.7]{R}. The Euler-characteristic formula for the count in Theorem~\ref{count} is a case of the Euclidean distance degree formula of Aluffi and Harris \cite[Theorem~8.1]{AH}. We give the calculation for the particular bilinear metric used here. For a related use of critical-value order in spaces of Morse polynomials see Vassiliev \cite{V1,V2}.
 
+\subsection*{Formal verification}
+Theorem~\ref{notie} is formalized in Lean~4.36.0 with the matching Mathlib release, as \texttt{Planes.notie}. The sources are at \url{https://github.com/paglijoh-code/gap-algebras-three-forms}. An oriented plane is given there by an orthonormal frame. The heights near it are the function in the proof of Lemma~\ref{hess}, and critical planes and the Hessian are taken from its first and second derivatives along lines. Formula \eqref{closed}, Lemma~\ref{hess} and the first two statements of Lemma~\ref{positive} are also proved (\texttt{critical\_iff}, \texttt{hessian}, \texttt{exists\_ne\_zero} and \texttt{height\_ne\_zero}). The formal proof follows the two cases below, but in Case~2 it computes with orthonormal bases instead of the operator $J$. It shows in addition that positivity of $\omega$ is not needed for the comparison itself. If two simple critical planes of an arbitrary three-form have the same positive height, then both indices are at least $8$ or both are at most $8$ (\texttt{index\_of\_equal\_height}). Theorems~\ref{main} and \ref{count} and Corollary~\ref{inv} are not formalized. The two examples rest on the exact computer certificates described below.
+
 \section{Preliminaries}
 
 \begin{lemma}\label{positive}
@@ -393,7 +396,7 @@ We do not know whether the profile together with all comparisons protected by Th
 \end{remark}
 
 \section*{Acknowledgements and use of AI}
-The theorems, the two forms and the certificates were found by OpenAI Codex. Claude (Anthropic) checked the arguments and wrote the first text. OpenAI Codex then revised the paper and extended the exact checks for the rational planes, the symmetry and the height table. Claude checked the revision and reran the certificates, which are also at \url{https://github.com/paglijoh-code/gap-algebras-three-forms}. Both systems worked under the author's direction and were used to search the literature. The proofs have been reviewed only by AI systems, and they are not formalized.
+The theorems, the two forms and the certificates were found by OpenAI Codex. Claude (Anthropic) checked the arguments and wrote the first text. OpenAI Codex then revised the paper and extended the exact checks for the rational planes, the symmetry and the height table. Claude checked the revision and reran the certificates, which are also at \url{https://github.com/paglijoh-code/gap-algebras-three-forms}. Both systems worked under the author's direction and were used to search the literature. Claude also wrote the Lean proof of Theorem~\ref{notie}. The other proofs have been reviewed only by AI systems, and they are not formalized.
 
 \begin{thebibliography}{9}
 \bibitem{AH} P.~Aluffi and C.~Harris, \emph{The Euclidean distance degree of smooth complex projective varieties}, Algebra Number Theory \textbf{12} (2018), 2005--2032. \href{https://arxiv.org/abs/1708.00024}{arXiv:1708.00024}.
