@@ -1,6 +1,6 @@
 # Gap algebras and positive three-forms
 
-Three papers by Johnny Paglino, with complete Lean proofs of the main theorems of the first two, and the computer checks for a fourth. In the third, one theorem has a Lean proof and the two examples have exact computer certificates.
+Three papers by Johnny Paglino, with complete Lean proofs of the main theorems of the first two, and the computer checks for a fourth and a fifth. In the third, one theorem has a Lean proof and the two examples have exact computer certificates.
 
 | Paper | Main result | Checks included |
 |---|---|---|
@@ -12,10 +12,12 @@ The TeX source is next to each PDF.
 
 The folder [papers/derivations/ancillary](papers/derivations/ancillary) has the exact computer checks for a fourth paper, *Nilpotent Lie algebras with the fewest derivations begin in dimension 14*. Run `sh run.sh` there. It needs Python 3.8 or newer and SymPy and takes about a minute. That paper has no Lean proof.
 
+The folder [papers/strengths/ancillary](papers/strengths/ancillary) has the exact computer calculations for a fifth paper, *Recovering a generic positive three-form on R⁷ from its 21 critical heights*. Run `bash run.sh` there. It needs Python 3 with NumPy, SymPy and python-flint and takes less than a minute. That paper has no Lean proof.
+
 ## How the work was done
 
 The results were found and written with OpenAI Codex and Claude (Anthropic) under the author's direction. The papers have been reviewed only by AI systems, not by an outside mathematician. Corrections are welcome as issues.
 
 ## Licence
 
-The code in `lean`, `papers/planes/ancillary` and `papers/derivations/ancillary` is under the [MIT licence](LICENSE). The author keeps the copyright in the papers.
+The code in `lean`, `papers/planes/ancillary`, `papers/derivations/ancillary` and `papers/strengths/ancillary` is under the [MIT licence](LICENSE). The author keeps the copyright in the papers.
