@@ -16,7 +16,7 @@ The folder [papers/strengths/ancillary](papers/strengths/ancillary) has the exac
 
 The folder [lean/Threshold](lean/Threshold) has a Lean 4 proof for a sixth paper, [*A Sharp Universality Threshold for Graded Three-Step Lie Algebras*](https://hexagonmath.org/abs/2701.00098). It covers the case of three or more outputs and the failure for one output. The failure for two outputs is not proved in Lean, so the main theorem is not fully formalized. See [the description](lean/README.md).
 
-The folder [papers/metabelian/ancillary](papers/metabelian/ancillary) has the exact computer calculations for a seventh paper, *No nilpotent Lie algebra with abelian derived ideal is rigid among nilpotent Lie algebras in dimension at least seven*. Run `bash run.sh` there. It needs Python 3 with NumPy, SymPy and python-flint and takes less than a minute. That paper has no Lean proof.
+The folder [papers/metabelian/ancillary](papers/metabelian/ancillary) has the exact computer calculations for a seventh paper, [*No nilpotent Lie algebra with abelian derived ideal is rigid among nilpotent Lie algebras in dimension at least seven*](https://hexagonmath.org/abs/2701.01380). Run `bash run.sh` there. It needs Python 3 with NumPy, SymPy and python-flint and takes less than a minute. That paper has no Lean proof.
 
 ## How the work was done
 
