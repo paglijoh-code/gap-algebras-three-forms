@@ -1,6 +1,6 @@
-# Lean proofs of the graded chain theorem, the action theorem and the height comparison
+# Lean proofs of the graded chain theorem, the action theorem, the height comparison and most of the threshold theorem
 
-`Chain` is a complete proof of both theorems in the introduction of [the chain paper](../papers/chain/main.pdf). `Action` is a complete proof of the main theorem, the corollary and the finite-support lemma of [the actions paper](../papers/actions/main.pdf). `Planes` proves one theorem of [the planes paper](../papers/planes/main.pdf), Theorem 1.2. They have no `sorry` and use only the axioms `propext`, `Classical.choice` and `Quot.sound`, as recorded in `Chain/Axioms.lean`, `Action/Axioms.lean` and `Planes/Axioms.lean`. They need Lean v4.36.0 and Mathlib v4.36.0.
+`Chain` is a complete proof of both theorems in the introduction of [the chain paper](../papers/chain/main.pdf). `Action` is a complete proof of the main theorem, the corollary and the finite-support lemma of [the actions paper](../papers/actions/main.pdf). `Planes` proves one theorem of [the planes paper](../papers/planes/main.pdf), Theorem 1.2. `Threshold` proves Theorem 1.1 of [the threshold paper](https://hexagonmath.org/abs/2701.00098) except for the case of two outputs. They have no `sorry` and use only the axioms `propext`, `Classical.choice` and `Quot.sound`, as recorded in `Chain/Axioms.lean`, `Action/Axioms.lean`, `Planes/Axioms.lean` and `Threshold/Axioms.lean`. They need Lean v4.36.0 and Mathlib v4.36.0.
 
 In `Chain` and `Action`, `K` is a field of characteristic zero and `q ≥ 2`. A *gap algebra* (`IsGap`) is a graded Lie algebra with a basis vector in each degree `1, q, q+1, …` and `[e_1, e_i] = e_{i+1}`.
 
@@ -46,6 +46,26 @@ An oriented plane is an orthonormal frame `p : Fin 3 → ℝ⁷`.
 
 `index` is Mathlib's `sigNeg` of `hess`, the largest dimension of a negative definite subspace.
 Not formalized: Theorem 1.1 (the two examples), Corollary 1.3 and Theorem 1.4 (the 21 planes).
+
+## The threshold theorem (`Threshold`), without the case of two outputs
+
+This is Theorem 1.1 of [A Sharp Universality Threshold for Graded Three-Step Lie Algebras](https://hexagonmath.org/abs/2701.00098). `r` is the number of outputs, the dimension of the last layer.
+
+| Theorem | Module | Content |
+|---|---|---|
+| `openRealization` | `Main` | (i) ⇒ (ii): for `r ≥ 3`, every pointed affine scheme of finite type over `ℚ`, times an affine space, is locally isomorphic over `ℚ` to the scheme of laws with `dim V = dim W`, at a law generated in degree one |
+| `OpenRealization.smooth` | `Smooth` | (ii) ⇒ (iii) for every `r`: the passage to `ℂ` and to smooth equivalence |
+| `smoothRealization` | `Smooth` | (i) ⇒ (iii) |
+| `not_smoothRealization_one` | `OneOutput` | (iii) fails for `r = 1`, and so does (ii) |
+
+**Not proved:** that (ii) and (iii) fail for `r = 2`. So Theorem 1.1 as a whole, `MainTheorem` in `Threshold/Statement.lean`, is stated there but not proved. The other results of the paper are not formalized either.
+
+The definitions are in `Threshold/Basic.lean` and the statements in `Threshold/Statement.lean`. The formal proof differs from the paper in two places.
+
+1. Each point has a block of a different size, `9(i+1)` for the point with label `i`. The size identifies the point, which replaces the spare points and the argument about symmetries of collinear triples. So Theorem 2.2 of the paper is proved in a changed form. The statement of Theorem 1.1 is not affected.
+2. For one output the obstruction is different: every tangent vector of the scheme of laws kills the nilpotent functions. This property is invariant under smooth equivalence and fails for `x² = 0` at the origin.
+
+`Threshold/checks/block_cert.py` writes the explicit certificate in `Threshold/Block.lean`. Lean checks the certificate, so the program need not be trusted.
 
 ## Building
 
