@@ -1,6 +1,6 @@
 # Gap algebras and positive three-forms
 
-Three papers by Johnny Paglino, with complete Lean proofs of the main theorems of the first two, the computer checks for a fourth and a fifth, and a Lean proof of most of the main theorem of a sixth. In the third, one theorem has a Lean proof and the two examples have exact computer certificates.
+Three papers by Johnny Paglino, with complete Lean proofs of the main theorems of the first two, the computer checks for a fourth and a fifth, a Lean proof of most of the main theorem of a sixth, and the computer checks for a seventh. In the third, one theorem has a Lean proof and the two examples have exact computer certificates.
 
 | Paper | Main result | Checks included |
 |---|---|---|
@@ -15,6 +15,8 @@ The folder [papers/derivations/ancillary](papers/derivations/ancillary) has the 
 The folder [papers/strengths/ancillary](papers/strengths/ancillary) has the exact computer calculations for a fifth paper, *Recovering a generic positive three-form on R⁷ from its 21 critical heights*. Run `bash run.sh` there. It needs Python 3 with NumPy, SymPy and python-flint and takes less than a minute. That paper has no Lean proof.
 
 The folder [lean/Threshold](lean/Threshold) has a Lean 4 proof for a sixth paper, [*A Sharp Universality Threshold for Graded Three-Step Lie Algebras*](https://hexagonmath.org/abs/2701.00098). It covers the case of three or more outputs and the failure for one output. The failure for two outputs is not proved in Lean, so the main theorem is not fully formalized. See [the description](lean/README.md).
+
+The folder [papers/metabelian/ancillary](papers/metabelian/ancillary) has the exact computer calculations for a seventh paper, *No nilpotent Lie algebra with abelian derived ideal is rigid among nilpotent Lie algebras in dimension at least seven*. Run `bash run.sh` there. It needs Python 3 with NumPy, SymPy and python-flint and takes less than a minute. That paper has no Lean proof.
 
 ## How the work was done
 
